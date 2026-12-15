@@ -1,0 +1,3699 @@
+<!DOCTYPE html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ελληνικά · Урок 18</title>
+<style>
+  :root{
+    --ink:#12242c;
+    --panel:#17303a;
+    --panel-2:#1e3d49;
+    --line:#2c5462;
+    --text:#ece5d7;
+    --muted:#93aab4;
+    --ochre:#d8a13a;
+    --sea:#67b6a2;
+    --wine:#c9615f;
+    --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua","Noto Serif",Georgia,serif;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",sans-serif;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--ink);
+    color:var(--text);
+    font-family:var(--sans);
+    -webkit-font-smoothing:antialiased;
+    padding:0 14px 40px;
+  }
+  .wrap{max-width:34rem;margin:0 auto}
+
+  header{padding:18px 2px 10px}
+  h1{
+    font-family:var(--serif);
+    font-weight:400;
+    font-size:1.45rem;
+    letter-spacing:.01em;
+    margin:0;
+  }
+  .sub{color:var(--muted);font-size:.82rem;margin-top:3px}
+  .links{font-size:.82rem;margin-top:4px}
+  .links a{color:var(--ochre);margin-right:12px}
+
+  .bar{height:5px;background:var(--panel);border-radius:3px;overflow:hidden;margin:12px 0 4px}
+  .bar i{display:block;height:100%;width:0;background:var(--ochre);transition:width .35s ease}
+  .barlabel{display:flex;justify-content:space-between;font-size:.74rem;color:var(--muted)}
+
+  .seg{display:flex;gap:6px;overflow-x:auto;padding:12px 0 6px;scrollbar-width:none}
+  .seg::-webkit-scrollbar{display:none}
+  .seg button{
+    flex:0 0 auto;background:none;border:1px solid var(--line);color:var(--muted);
+    font:inherit;font-size:.8rem;padding:7px 12px;border-radius:999px;cursor:pointer;
+  }
+  .seg button[aria-pressed="true"]{background:var(--panel-2);color:var(--text);border-color:var(--panel-2)}
+  .seg button:focus-visible{outline:2px solid var(--ochre);outline-offset:2px}
+
+  .card{
+    background:var(--panel);
+    border:1px solid var(--line);
+    border-radius:14px;
+    padding:26px 20px;
+    margin-top:12px;
+    min-height:190px;
+    display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;
+  }
+  .prompt-gr{font-family:var(--serif);font-size:2.05rem;line-height:1.2;word-break:break-word}
+  .prompt-ru{font-size:1.3rem;line-height:1.35}
+  .answer{margin-top:14px;padding-top:14px;border-top:1px solid var(--line);width:100%;color:var(--text)}
+  .answer.gr{font-family:var(--serif);font-size:1.6rem}
+  .hint{color:var(--muted);font-size:.8rem;margin-top:14px}
+
+  .speak{
+    margin-top:14px;background:none;border:1px solid var(--line);color:var(--muted);
+    border-radius:999px;width:44px;height:44px;font-size:1.1rem;cursor:pointer;
+  }
+  .speak:active{background:var(--panel-2)}
+
+  .opts{display:grid;gap:8px;margin-top:12px}
+  .opt{
+    text-align:left;background:var(--panel);border:1px solid var(--line);color:var(--text);
+    font:inherit;font-size:1rem;padding:13px 14px;border-radius:11px;cursor:pointer;
+    display:flex;gap:10px;align-items:baseline;
+  }
+  .opt .n{color:var(--muted);font-size:.75rem;min-width:11px}
+  .opt.gr{font-family:var(--serif);font-size:1.15rem}
+  .opt.right{border-color:var(--sea);background:#1b3d3a}
+  .opt.wrong{border-color:var(--wine);background:#3a2226}
+  .opt:disabled{cursor:default;opacity:.85}
+  .opt.right:disabled,.opt.wrong:disabled{opacity:1}
+
+  .row{display:flex;gap:8px;margin-top:12px}
+  .btn{
+    flex:1;background:var(--panel-2);border:1px solid var(--line);color:var(--text);
+    font:inherit;font-size:.95rem;padding:13px;border-radius:11px;cursor:pointer;
+  }
+  .btn.primary{background:var(--ochre);border-color:var(--ochre);color:#20180a;font-weight:600}
+  .btn.ghost{background:none}
+  button:focus-visible,input:focus-visible{outline:2px solid var(--ochre);outline-offset:2px}
+
+  input[type=text]{
+    width:100%;margin-top:12px;background:var(--panel);border:1px solid var(--line);
+    border-radius:11px;color:var(--text);font-family:var(--serif);font-size:1.3rem;padding:13px 14px;
+  }
+  .verdict{margin-top:12px;font-size:.95rem;text-align:center}
+  .verdict.ok{color:var(--sea)}
+  .verdict.no{color:var(--wine)}
+  .verdict b{font-family:var(--serif);font-size:1.15rem;font-weight:400}
+
+  .score{display:flex;gap:6px;flex-wrap:wrap;margin-top:11px;font-size:.75rem}
+  .pill{border:1px solid var(--line);border-radius:999px;padding:5px 10px;color:var(--muted);transition:transform .13s ease}
+  .pill.ok{color:var(--sea);border-color:#2f5c53}
+  .pill.no{color:var(--wine);border-color:#5d3438}
+  .pill.pulse{transform:scale(1.16);background:var(--panel-2)}
+  .card.ok{border-color:var(--sea)}
+  .card.no{border-color:var(--wine)}
+  .dots{display:flex;gap:5px;margin-top:14px}
+  .dots i{width:6px;height:6px;border-radius:50%;background:var(--line);display:block}
+  .dots i.on{background:var(--sea)}
+  .fb{margin-top:12px;text-align:center;font-size:.95rem;min-height:1.3em}
+  .fb.ok{color:var(--sea)}
+  .fb.no{color:var(--wine)}
+  .fb b{font-family:var(--serif);font-size:1.15rem;font-weight:400}
+  .errbanner{
+    position:sticky;top:0;z-index:9;margin:10px 0;padding:12px 14px;
+    background:#3a2226;border:1px solid var(--wine);border-radius:11px;
+    color:#f3d7d7;font-size:.8rem;line-height:1.5;word-break:break-word;
+  }
+  .errbanner button{
+    margin-top:8px;background:none;border:1px solid var(--wine);color:#f3d7d7;
+    font:inherit;font-size:.78rem;padding:6px 10px;border-radius:8px;
+  }
+  .diag{
+    margin-top:14px;background:var(--panel);border:1px solid var(--line);border-radius:12px;
+    padding:14px;font-size:.8rem;color:var(--muted);line-height:1.55;
+  }
+  .diag b{color:var(--text);font-weight:600}
+  .diag ul{margin:6px 0 0;padding-left:18px}
+  .empty{text-align:center;color:var(--muted);padding:38px 10px;font-size:.9rem}
+
+  ul.list{list-style:none;padding:0;margin:12px 0 0}
+  ul.list li{
+    display:flex;align-items:center;gap:10px;padding:11px 4px;border-bottom:1px solid var(--panel-2);
+  }
+  ul.list .w{flex:1;min-width:0}
+  ul.list .g{font-family:var(--serif);font-size:1.1rem}
+  ul.list .r{color:var(--muted);font-size:.82rem}
+  ul.list .dot{width:7px;height:7px;border-radius:50%;background:var(--line);flex:0 0 auto}
+  ul.list .dot.mid{background:var(--ochre)}
+  ul.list .dot.done{background:var(--sea)}
+  ul.list button{background:none;border:0;color:var(--muted);font-size:1.05rem;cursor:pointer;padding:6px}
+  ul.list .btn{flex:0 0 auto;font-size:.8rem;padding:6px 10px;border:1px solid var(--line);border-radius:999px}
+
+  .foot{margin-top:22px;display:flex;justify-content:space-between;align-items:center;font-size:.75rem;color:var(--muted)}
+  .foot button{background:none;border:0;color:var(--muted);font:inherit;text-decoration:underline;cursor:pointer;padding:4px}
+  .errbanner.nojs{position:static}
+  html:not(.js) .score,html:not(.js) .bar,html:not(.js) .barlabel,html:not(.js) .seg,html:not(.js) .foot{display:none}
+  .note{color:var(--muted);font-size:.78rem;margin-top:10px;text-align:center}
+
+  .vtop{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 8px}
+  .vlemma{font-family:var(--serif);font-size:1.3rem;line-height:1.2}
+  .vru{font-size:.9rem;line-height:1.2}
+  .vclass{color:var(--muted);font-size:.75rem;line-height:1.2;margin-top:1px}
+  #formsview{position:fixed;inset:0;overflow-y:auto;overflow-x:hidden;z-index:20;background:var(--ink);padding:10px 14px 24px}
+  #formsview .fwrap{max-width:34rem;margin:0 auto}
+  .fback{background:none;border:1px solid var(--line);color:var(--text);font:inherit;font-size:.9rem;padding:8px 14px;border-radius:999px;cursor:pointer;margin-bottom:8px}
+  .vrow{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,1fr);gap:0 8px;padding:1px 4px}
+  .vrow>:first-child{min-width:2.8rem}
+  .vcols{color:var(--muted);font-size:.68rem;line-height:1.2;margin-top:4px}
+  .vblock{margin-top:2px;padding:2px 0;border-radius:8px}
+  .vtitle{color:var(--muted);font-size:.68rem;line-height:1.1;padding:0 4px}
+  .vg{color:var(--muted);font-size:.72rem;line-height:1.7}
+  .vc{font-family:var(--serif);font-size:.92rem;line-height:1.2;color:var(--text);min-width:0;overflow-wrap:anywhere;border-radius:4px}
+  .vv{display:inline-block;white-space:nowrap}
+  .vh,.vm{color:var(--muted)}
+  .card.turn{cursor:pointer;position:relative}
+  .flip{position:absolute;top:6px;right:10px;line-height:0;color:var(--muted)}
+  .flip svg{width:16px;height:16px;display:block}
+  .plink{position:absolute;right:10px;bottom:0;padding:8px 10px 5px;background:none;border:0;color:var(--ochre);font:inherit;font-size:.8rem;line-height:1.2;text-decoration:underline;cursor:pointer}
+  .card.turn:focus-visible{outline:2px solid var(--ochre);outline-offset:2px}
+  .path{width:100%;text-align:left;font-size:.8rem;line-height:1.45;overflow-wrap:anywhere}
+  .pq{font-size:1rem}
+  .pt,.pl,.pn{color:var(--muted)}
+  .ps{margin-top:5px}
+  .ps .vc,.pw{font-family:var(--serif);font-size:1.1rem;color:var(--text)}
+  .tf{display:inline-block;max-width:100%;margin-right:.35em}
+  .tf:not(:last-child)::after{content:" ·"}
+  @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+<div class="wrap">
+  <div class="errbanner nojs" id="nojs"><b>Здесь тренажёр не запустится.</b><br>
+    Встроенный просмотр файлов (например, Telegram на iPhone) не выполняет скрипты.<br>
+    Откройте файл в Safari или Chrome; на Android — скачанный файл в Chrome.</div>
+  <script>try{document.documentElement.classList.add("js");document.getElementById("nojs").remove()}catch(e){}</script>
+  <header>
+    <h1>Ελληνικά · Урок 18</h1>
+    <nav class="links"><a id="sectionlink" hidden>Неправильные глаголы →</a> <a id="backlink" hidden>← к уроку</a></nav>
+    <div class="sub" id="sub"></div>
+    <div class="bar"><i id="barfill"></i></div>
+    <div class="barlabel"><span id="barleft"></span><span id="barright"></span></div>
+    <div class="score">
+      <span class="pill ok" id="sOk">верно 0</span>
+      <span class="pill no" id="sNo">ошибок 0</span>
+      <span class="pill" id="sKnown">знаю 0</span>
+      <span class="pill" id="sLearn">учу 0</span>
+      <span class="pill" id="sNew">новых 0</span>
+    </div>
+  </header>
+
+  <nav class="seg" id="decks"></nav>
+  <nav class="seg" id="modes"></nav>
+
+  <main id="stage"></main>
+  <div id="diagbox"></div>
+
+  <div class="foot">
+    <button id="diagbtn">Проверить звук</button>
+    <button id="voicebtn"></button>
+    <button id="reset">Сбросить прогресс</button>
+  </div>
+</div>
+
+<script>
+/* ---------- errors shown on screen (for devices without a console) ---------- */
+const ERRORS = [];
+function showErrors(){
+  let box = document.getElementById("errbanner");
+  if(!box){
+    box = document.createElement("div");
+    box.id = "errbanner"; box.className = "errbanner";
+    (document.querySelector(".wrap") || document.body).prepend(box);
+  }
+  box.innerHTML = "<b>Что-то сломалось:</b><br>" + ERRORS.join("<br>") +
+    "<br>" + navigator.userAgent;
+  const b = document.createElement("button");
+  b.textContent = "Скопировать текст ошибки";
+  b.onclick = ()=>{
+    const t = ERRORS.join("\n") + "\n" + navigator.userAgent;
+    if(navigator.clipboard) navigator.clipboard.writeText(t).then(()=>{ b.textContent = "Скопировано"; });
+    else { const a=document.createElement("textarea"); a.value=t; document.body.appendChild(a);
+           a.select(); document.execCommand("copy"); a.remove(); b.textContent = "Скопировано"; }
+  };
+  box.appendChild(b);
+}
+window.addEventListener("error", e=>{
+  ERRORS.push((e.message || "ошибка") + (e.lineno ? " · строка " + e.lineno : ""));
+  showErrors();
+});
+window.addEventListener("unhandledrejection", e=>{
+  ERRORS.push("промис: " + ((e.reason && e.reason.message) || e.reason));
+  showErrors();
+});
+</script>
+
+<script id="core">/* Pure core of the trainer: no DOM, no mutable module state (ADR-0005).
+ * Every consumer of randomness takes `rnd` as its last parameter.
+ * build.py inlines this file into the page.
+ */
+const GreekCore = (function () {
+
+  const STREAK_LEARNED = 3;          // correct answers in a row that make a word learned
+  const STREAK_CAP = 4;              // the streak stops growing here
+  const WEIGHTS = [8, 5, 3, 2, 1];   // show weight by streak length; 1 beyond the table
+  const MIN_DECK = 6;                // below this, wrong options come from the whole vocabulary
+  const OPTIONS_PER_QUESTION = 4;    // buttons in the choice modes, the right one included
+  const NET_TIMEOUT_MS = 3500;       // wait for the network voice before falling back to the device voice
+
+  /* ---------- vocabulary ---------- */
+
+  function buildWords(data, decks) {
+    const words = [];
+    for (const d of decks) {
+      if (!data[d.id]) continue;     // virtual decks have no array of their own
+      for (const [gr, ru] of data[d.id]) words.push({ gr, ru, deck: d.id });
+    }
+    return words;
+  }
+
+  /* Taken from the data: a hardcoded id fails silently as an empty screen.
+     A deck has words when deckWords gives some, so a leading "all" is the start.
+     The trailing `decks[0]` is known to be empty; the build gate refuses it. */
+  function pickStartDeck(data, decks) {
+    const words = buildWords(data, decks);
+    const withWords = decks.find(d => deckWords(words, {}, d.id).length);
+    if (withWords) return withWords.id;
+    return decks.length ? decks[0].id : undefined;
+  }
+
+  /* ---------- progress ---------- */
+
+  function scoreOf(progress, gr) {
+    return progress[gr] || { s: 0, e: 0 };
+  }
+
+  function isLearned(entry) {
+    return entry.s >= STREAK_LEARNED;
+  }
+
+  function isErrorWord(entry) {
+    return entry.e > 0 && !isLearned(entry);
+  }
+
+  /* Returns a NEW progress. A mistake costs the whole streak: pinned by a
+     test on purpose. */
+  function markWord(progress, gr, ok) {
+    const p = scoreOf(progress, gr);
+    const next = ok
+      ? { s: Math.min(p.s + 1, STREAK_CAP), e: p.e }
+      : { s: 0, e: p.e + 1 };
+    return Object.assign({}, progress, { [gr]: next });
+  }
+
+  /* A right answer given after the path was opened scores nothing (ADR-0033). */
+  function markAnswer(progress, session, key, ok, hinted = false) {
+    if (ok && hinted) return { progress, session, counted: false };
+    return {
+      progress: markWord(progress, key, ok),
+      session: {
+        right: session.right + (ok ? 1 : 0),
+        wrong: session.wrong + (ok ? 0 : 1),
+        total: session.total + 1
+      },
+      counted: true
+    };
+  }
+
+  function weightFor(entry) {
+    return WEIGHTS[entry.s] || 1;
+  }
+
+  /* The three header buckets; each word falls into exactly one. */
+  function counts(pool, progress) {
+    let known = 0, learning = 0;
+    for (const w of pool) {
+      const p = scoreOf(progress, w.gr);
+      if (isLearned(p)) known++;
+      else if (p.s > 0 || p.e > 0) learning++;
+    }
+    return { known, learning, fresh: pool.length - known - learning };
+  }
+
+  /* ---------- decks ---------- */
+
+  function deckWords(words, progress, deckId) {
+    if (deckId === "all") return words.slice();
+    if (deckId === "errors") return words.filter(w => isErrorWord(scoreOf(progress, w.gr)));
+    return words.filter(w => w.deck === deckId);
+  }
+
+  /* One list for both the answer normalisation and the first-letter hint. */
+  const LEADING_ARTICLE = /^(ο|η|το|τα|οι)\s+/;
+
+  /* ---------- answer matching ---------- */
+
+  /* Order matters: the article goes AFTER the spaces collapse, or a quoted or
+     bracketed answer starts with a space and misses the ^ anchor. */
+  const normalize = s => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase().replace(/[^\u0370-\u03ffa-z\u03b1-\u03c9\s]/g, " ")
+    .replace(/\s+/g, " ").trim()
+    .replace(LEADING_ARTICLE, "").replace(/ς/g, "σ");
+
+  /* One Russian prompt may have several Greek answers; all of them are right. */
+  function acceptedForms(word, words) {
+    const forms = words.filter(x => x.ru === word.ru).map(x => x.gr);
+    if (!forms.includes(word.gr)) forms.push(word.gr);
+    return forms;
+  }
+
+  function matches(input, word, words) {
+    const a = normalize(input);
+    if (!a) return false;
+    return acceptedForms(word, words)
+      .some(g => normalize(g) === a || g.split("/").some(v => normalize(v) === a));
+  }
+
+  /* ---------- word choice ---------- */
+
+  /* The deterministic half of pickWord: tests check the weights by content,
+     not by sampling. */
+  function weightedPool(pool, progress, lastGr) {
+    const weighted = [];
+    for (const w of pool) {
+      if (w.gr === lastGr && pool.length > 1) continue;
+      const weight = weightFor(scoreOf(progress, w.gr));
+      for (let i = 0; i < weight; i++) weighted.push(w);
+    }
+    return weighted;
+  }
+
+  function pickWord(pool, progress, lastGr, rnd = Math.random) {
+    const weighted = weightedPool(pool, progress, lastGr);
+    if (!weighted.length) return undefined;
+    return weighted[Math.floor(rnd() * weighted.length)];
+  }
+
+  /* Excludes the same Greek word and the same translation: a synonym among
+     the options would be a right answer marked wrong. */
+  function distractorPool(words, pool, word, minDeck = MIN_DECK) {
+    const base = pool.length < minDeck ? words : pool;
+    return base.filter(x => x.gr !== word.gr && x.ru !== word.ru);
+  }
+
+  /* No two options share a translation, the answer's included. */
+  function distractors(words, pool, word, n = 3, rnd = Math.random) {
+    const candidates = distractorPool(words, pool, word);
+    const taken = new Set([word.ru]);
+    const out = [];
+    while (out.length < n && candidates.length) {
+      const pick = candidates.splice(Math.floor(rnd() * candidates.length), 1)[0];
+      if (taken.has(pick.ru)) continue;
+      taken.add(pick.ru);
+      out.push(pick);
+    }
+    return out;
+  }
+
+  function shuffle(a, rnd = Math.random) {
+    return a.map(v => [rnd(), v]).sort((x, y) => x[0] - y[0]).map(v => v[1]);
+  }
+
+  /* ---------- storage ---------- */
+
+  /* Chosen by probing, not by assuming the environment (ADR-0004). A private
+     tab gives nothing, and the caller must SEE that case. */
+  function makeStore(env) {
+    try {
+      const ls = env && env.local;
+      const probe = "__store_probe__";
+      ls.setItem(probe, "1");
+      const echo = ls.getItem(probe);
+      ls.removeItem(probe);
+      if (echo === "1") return {
+        kind: "local", label: "память браузера",
+        get: async k => ls.getItem(k),
+        set: async (k, v) => { ls.setItem(k, v); },
+        del: async k => { ls.removeItem(k); }
+      };
+    } catch (e) { /* private tab or write refused: fall back to memory */ }
+    const mem = Object.create(null);
+    return {
+      kind: "memory", label: "только на время вкладки",
+      get: async k => (k in mem ? mem[k] : null),
+      set: async (k, v) => { mem[k] = v; },
+      del: async k => { delete mem[k]; }
+    };
+  }
+
+  /* Write and read back: a write that "succeeds" proves nothing. */
+  async function verifyStore(store, key) {
+    if (store.kind === "memory") return null;
+    const probe = key + "__rw";
+    try {
+      await store.set(probe, "1");
+      const survived = await store.get(probe) === "1";
+      // Delete, not blank: the key would stay in the user's storage forever.
+      await store.del(probe);
+      return survived ? null : "запись не сохраняется";
+    } catch (e) {
+      return "запись отклонена: " + (e.message || e);
+    }
+  }
+
+  async function loadProgress(store, key) {
+    let raw;
+    try {
+      raw = await store.get(key);
+    } catch (e) {
+      return { progress: {}, failure: "не удалось прочитать прогресс: " + (e.message || e) };
+    }
+    if (!raw) return { progress: {}, failure: null };
+    let parsed;
+    try {
+      parsed = JSON.parse(raw);
+    } catch (e) {
+      return { progress: {}, failure: "сохранённый прогресс испорчен и прочитан не был" };
+    }
+    /* Valid JSON is not yet a progress: a saved "null" parses and then
+       crashes the app on first use. */
+    if (typeof parsed !== "object" || parsed === null || Array.isArray(parsed)) {
+      return { progress: {}, failure: "сохранённый прогресс испорчен и прочитан не был" };
+    }
+    return { progress: parsed, failure: null };
+  }
+
+  /* ---------- view ---------- */
+
+  const HINTED_RIGHT = "Верно, с подсказкой — не в зачёт · ";
+
+  /* The verdict comes as PARTS, not markup: a word with "<" or "&" cannot
+     break the page. */
+  function verdictText(ok, word, kind = "choice", entry = { s: 0, e: 0 }, hinted = false) {
+    const cls = ok ? "ok" : "no";
+    const greek = { tag: "b", text: word.gr };
+    const lead = text => ({ tag: "span", text });
+    const right = ok && hinted ? HINTED_RIGHT : "Верно · ";
+
+    if (kind === "typed") {
+      return { cls, parts: ok ? [lead(right), greek] : [lead("Правильно: "), greek] };
+    }
+    if (kind === "flash") {
+      // Clamped at zero: the streak cap is above the learned threshold.
+      return ok
+        ? { cls, parts: [lead("Засчитано · осталось повторов: "
+            + Math.max(0, STREAK_LEARNED - entry.s))] }
+        : { cls, parts: [lead("Повторим позже · "), greek, lead(" — " + word.ru)] };
+    }
+    return {
+      cls,
+      parts: [lead(ok ? right : "Неверно · "), greek, lead(" — " + word.ru)]
+    };
+  }
+
+  /* The boundaries must match counts(), or a word is "learning" in the header
+     and "new" in the list. */
+  function dotClass(entry) {
+    if (isLearned(entry)) return "done";
+    return (entry.s > 0 || entry.e > 0) ? "mid" : "";
+  }
+
+  /* Computed on EVERY call: the cause may appear after the first render. */
+  function volatileMessage(storeKind, storeFail) {
+    if (storeFail) {
+      // Read and write failures both arrive here; a read failure must not be
+      // titled "not saved".
+      const isReadFailure = /прочитан не был|не удалось прочитать/.test(storeFail);
+      return {
+        title: isReadFailure ? "Прежний прогресс не прочитан." : "Прогресс не сохраняется.",
+        body: storeFail
+      };
+    }
+    if (storeKind === "memory") {
+      return {
+        title: "Прогресс не сохранится.",
+        body: "Это окружение не даёт приложению никакого хранилища — счёт живёт "
+            + "до перезагрузки вкладки. Откройте файл в обычной вкладке Safari или Chrome."
+      };
+    }
+    return null;
+  }
+
+  const OPTION_MODES = ["gr2ru", "ru2gr", "audio"];           // modes with options
+  const PRIMARY_MODES = ["flash", "type"];           // modes with a confirm button
+
+  /* Exactly one branch applies to a key. */
+  function keyAction({ key, mode, revealed = false, inInput = false, overlay = false, onCard = false, onLink = false }) {
+    const none = { type: "none" };
+    if (inInput) return none;                    // every key belongs to the typist
+    if (overlay) return none;                    // the question under the forms page is not the active one
+    // A forms link is a button and answers Enter itself; "primary" would press its button as well.
+    if (onLink && key === "Enter") return none;
+    // Before "primary": Enter on the focused card would check an empty answer.
+    if (onCard && (key === " " || key === "Enter")) return { type: "turn" };
+
+    if (key === " ") {
+      if (mode !== "flash") return none;
+      // On a revealed card Space does nothing: the answer is given by a
+      // button, or the word would go uncounted.
+      return revealed ? none : { type: "reveal" };
+    }
+    if (/^[1-9]$/.test(key)) {
+      if (!OPTION_MODES.includes(mode)) return none;
+      const index = Number(key) - 1;
+      return index < OPTIONS_PER_QUESTION ? { type: "option", index } : none;
+    }
+    if (key === "Enter") {
+      return PRIMARY_MODES.includes(mode) ? { type: "primary" } : none;
+    }
+    return none;
+  }
+
+  /* First letter of the word itself: the article is not hidden. */
+  function firstLetterHint(gr) {
+    return gr.replace(LEADING_ARTICLE, "").slice(0, 1);
+  }
+
+  function progressView(pool, progress, session) {
+    const { known, learning, fresh } = counts(pool, progress);
+    const total = pool.length;
+    return {
+      pct: total ? Math.round(100 * known / total) : 0,
+      leftText: `выучено ${known} из ${total}`,
+      rightText: session.total
+        ? `точность ${Math.round(100 * session.right / session.total)}%` : "",
+      pills: { ok: session.right, no: session.wrong, known, learning, fresh }
+    };
+  }
+
+  /* Named slots for delayed actions: scheduling into a slot cancels what was
+     pending there. Timers are injected, as in withTimeout. */
+  function makeScheduler(timers) {
+    /* Wrappers, not references: browser setTimeout/clearTimeout called as
+       methods of an object throw "Illegal invocation". node does not show it. */
+    const T = timers || {
+      setTimeout: (fn, ms) => setTimeout(fn, ms),
+      clearTimeout: id => clearTimeout(id)
+    };
+    const slots = new Map();
+    const cancel = name => {
+      if (slots.has(name)) { T.clearTimeout(slots.get(name)); slots.delete(name); }
+    };
+    return {
+      after(name, fn, ms) {
+        cancel(name);
+        slots.set(name, T.setTimeout(() => { slots.delete(name); fn(); }, ms));
+      },
+      cancel,
+      cancelAll() { for (const name of [...slots.keys()]) cancel(name); }
+    };
+  }
+
+  /* ---------- voice channel ---------- */
+
+  const VOICE_MODE_LABELS = { auto: "авто", net: "через интернет", sys: "голос устройства" };
+
+  /* In "auto" the network goes first (ADR-0020): its failure is visible, a
+     mute device voice is not. */
+  function chooseChannel({ voiceMode, netOk, hasGreekVoice }) {
+    if (voiceMode === "net" || voiceMode === "sys") return voiceMode;   // a manual choice wins
+    if (netOk !== false) return "net";
+    return hasGreekVoice ? "sys" : "silent";
+  }
+
+  function voiceLabel({ voiceMode, voiceName, netOk }) {
+    const base = "Озвучка: " + (VOICE_MODE_LABELS[voiceMode] || voiceMode);
+    if (voiceMode !== "auto") return base;
+    if (netOk !== false) return base + " · интернет";
+    return base + " · " + (voiceName || "греческого голоса нет");
+  }
+
+  /* Stored under its own key, not inside the progress: the progress key and
+     shape must not change. A storage failure gives "auto", not an error. */
+  const voiceModeKey = key => key + "-voice";
+
+  async function loadVoiceMode(store, key) {
+    try {
+      const raw = await store.get(voiceModeKey(key));
+      // hasOwnProperty, not Object.hasOwn: in-app phone browsers may predate ES2022.
+      return Object.prototype.hasOwnProperty.call(VOICE_MODE_LABELS, raw) ? raw : "auto";
+    } catch (e) {
+      return "auto";
+    }
+  }
+
+  async function saveVoiceMode(store, key, mode) {
+    try {
+      await store.set(voiceModeKey(key), mode);
+      return true;
+    } catch (e) {
+      return false;
+    }
+  }
+
+  function pickGreekVoice(voices) {
+    return (voices || []).find(v => /^el/i.test(v.lang)) || null;
+  }
+
+  /* ---------- speech ---------- */
+
+  /* A race against a timer: the endpoint may never answer, neither canplay
+     nor error. Timers are injected for the tests. */
+  function withTimeout(subscribe, ms, timers) {
+    /* Wrappers, not references: see makeScheduler. */
+    const T = timers || {
+      setTimeout: (fn, ms) => setTimeout(fn, ms),
+      clearTimeout: id => clearTimeout(id)
+    };
+    return new Promise((resolve, reject) => {
+      let settled = false;
+      const once = fn => v => {
+        if (settled) return;
+        settled = true;
+        T.clearTimeout(timer);
+        fn(v);
+      };
+      const ok = once(resolve);
+      const fail = once(reject);
+      const timer = T.setTimeout(
+        () => fail(new Error("интернет-голос не ответил за " + (ms / 1000) + " с")), ms);
+      subscribe(ok, fail);
+    });
+  }
+
+  /* One form, without the bracketed note. */
+  function speakableText(text) {
+    return text.split("/")[0].replace(/\(.*?\)/g, "").trim();
+  }
+
+  /* ---------- forms as words ---------- */
+
+  /* A form is a word {gr, ru, deck} plus {id, lemma, gloss, hint, variants,
+     meanings, shown, slot, size, particle}. `gr` carries the particle before
+     EVERY variant. The particle comes from verbs.particle by the code after
+     "|" in the item id; no tense codes live here. `slot` is the cell number
+     (person), `size` the number of cells of the tense. */
+  function withParticle(particle, form) {
+    return form.split(VARIANT_SEPARATOR).map(v => (particle ? particle + " " + v : v)).join(VARIANT_SEPARATOR);
+  }
+
+  function formHint(particle, form) {
+    const letter = firstLetterHint(form.split(VARIANT_SEPARATOR)[0]);
+    return particle ? particle + " " + letter : letter;
+  }
+
+  function uniqueInOrder(list) {
+    return list.filter((v, i) => list.indexOf(v) === i);
+  }
+
+  function formWords(verbs, words) {
+    if (!verbs) return null;
+    const out = [];
+    for (const word of words) {
+      const entry = verbs.items[word.gr];
+      if (!entry) continue;
+      const particle = verbs.particle[tenseCode(word.gr)] || "";
+      entry.cells.forEach((form, index) => {
+        if (form === null) return;
+        const gr = withParticle(particle, form);
+        out.push({
+          gr, ru: entry.ru[index], deck: word.deck, id: word.gr, lemma: entry.lemma,
+          gloss: word.ru, hint: formHint(particle, form), variants: variantsOf(gr),
+          slot: index, size: entry.cells.length, particle
+        });
+      });
+    }
+    const loose = sharedRussian(out, w => w.variants);
+    const exact = sharedRussian(out, w => spellingsOf(w.gr));
+    for (const w of out) {
+      w.meanings = loose(w);
+      w.shown = exact(w);
+    }
+    return out;
+  }
+
+  /* The Russian of every form sharing a key with this one, its own first.
+     Two key sets, not to be mixed:
+       shown    — the accented spelling, what the card shows: «ξεχνά» and
+                  «ξέχνα» are different words.
+       meanings — accent-blind variants, as typed matching sees them: these
+                  keep a Russian off the wrong-option buttons (formCandidates). */
+  function sharedRussian(forms, keysOf) {
+    const byKey = new Map();
+    for (const w of forms) {
+      for (const key of keysOf(w)) byKey.set(key, (byKey.get(key) || []).concat(w.ru));
+    }
+    return w => uniqueInOrder([w.ru].concat(...keysOf(w).map(key => byKey.get(key))));
+  }
+
+  /* Progress key: the item id for a form, the word itself otherwise. */
+  function itemKey(w) {
+    return w.id !== undefined ? w.id : w.gr;
+  }
+
+  /* A random form of the item; the item itself when it has no forms. */
+  function formOf(forms, item, rnd = Math.random) {
+    if (!forms) return item;
+    const own = forms.filter(w => w.id === item.gr);
+    if (!own.length) return item;
+    return own[Math.floor(rnd() * own.length)];
+  }
+
+  /* Forms of the same lemma still usable as a wrong option after `taken`:
+     none that shares a normalised variant or a Russian meaning with the
+     answer or with a taken one. Does not depend on rnd. */
+  function formCandidates(forms, word, taken = []) {
+    const seen = new Set(word.variants);
+    forms.filter(x => x.ru === word.ru).forEach(a => a.variants.forEach(v => seen.add(v)));
+    const seenRu = new Set([word.ru, ...word.meanings]);
+    for (const t of taken) {
+      t.variants.forEach(v => seen.add(v));
+      seenRu.add(t.ru);
+    }
+    return forms.filter(fw => fw.lemma === word.lemma
+      && !fw.variants.some(v => seen.has(v)) && !seenRu.has(fw.ru));
+  }
+
+  /* Where the next wrong option comes from (ADR-0030). The first non-empty tier:
+       1. same tense, another person — while there is none yet;
+       2. same person in the neighbouring tense (same particle), else in any
+          other tense — while there is none yet;
+       3. any form with the same particle and number of cells;
+       4. any form with the same particle;
+       5. any legal form of the verb.
+     The neighbouring tense is told by particle and cell count: no tense codes
+     live here. */
+  function optionTier(forms, word, taken) {
+    const legal = formCandidates(forms, word, taken);
+    const sameTense = fw => fw.id === word.id;
+    const samePerson = fw => fw.id !== word.id && fw.size === word.size && fw.slot === word.slot;
+    const alike = fw => fw.particle === word.particle;
+    const tiers = [];
+    if (!taken.some(sameTense)) tiers.push(legal.filter(sameTense));
+    if (!taken.some(samePerson)) {
+      tiers.push(legal.filter(fw => samePerson(fw) && alike(fw)), legal.filter(samePerson));
+    }
+    tiers.push(legal.filter(fw => alike(fw) && fw.size === word.size), legal.filter(alike), legal);
+    return tiers.find(tier => tier.length) || [];
+  }
+
+  /* Every set wrongOptions can give, so the build gate and the tests see each
+     outcome, not a lucky draw. */
+  function optionDraws(forms, word, n = 3) {
+    const draws = [];
+    const walk = taken => {
+      const tier = taken.length < n ? optionTier(forms, word, taken) : [];
+      if (!tier.length) {
+        draws.push(taken);
+        return;
+      }
+      for (const pick of tier) walk(taken.concat([pick]));
+    };
+    walk([]);
+    return draws;
+  }
+
+  function wrongOptions(words, pool, word, forms, n = 3, rnd = Math.random) {
+    if (!forms) return distractors(words, pool, word, n, rnd);
+    const out = [];
+    while (out.length < n) {
+      const tier = optionTier(forms, word, out);
+      if (!tier.length) break;
+      out.push(tier[Math.floor(rnd() * tier.length)]);
+    }
+    return out;
+  }
+
+  function hintFor(w) {
+    return w.hint !== undefined ? w.hint : firstLetterHint(w.gr);
+  }
+
+  function meaningText(w) {
+    return w.shown && w.shown.length ? w.shown.join(" · ") : w.ru;
+  }
+
+  /* Where the "forms" link shows: always in the list; on the reverse of a
+     question card, before the answer too (ADR-0037); on a flash card after the
+     reveal, until the verdict; elsewhere only after a WRONG answer (a right
+     one moves on by itself). */
+  const LINK_AFTER_WRONG = ["gr2ru", "ru2gr", "audio", "type"];
+  function formsLinkShown({ mode, revealed = false, answered = false, ok = false, turned = false }) {
+    if (mode === "list") return true;
+    if (turned) return PATH_MODES.includes(mode);
+    if (mode === "flash") return revealed && !answered;
+    return LINK_AFTER_WRONG.includes(mode) && answered && !ok;
+  }
+
+  /* The target of "forms" for word w: in the section a form or a verb row; in
+     a lesson the forms.links entry of the deck word. No target, no link. */
+  function formsTarget(w, verbs, forms) {
+    if (verbs) {
+      if (w.lemma === undefined) return null;
+      return { lemma: w.lemma, gloss: w.gloss !== undefined ? w.gloss : w.ru };
+    }
+    if (forms && Object.prototype.hasOwnProperty.call(forms.links, w.gr)) {
+      return { lemma: forms.links[w.gr], gloss: w.ru };
+    }
+    return null;
+  }
+
+  /* Section list rows: one per verb, not per tense. "done" only when ALL the
+     verb's items in the pool are learned. */
+  function verbRows(pool, verbs, progress) {
+    const byLemma = new Map();
+    for (const item of pool) {
+      const entry = verbs.items[item.gr];
+      if (!entry) continue;
+      if (!byLemma.has(entry.lemma)) byLemma.set(entry.lemma, { lemma: entry.lemma, gloss: item.ru, marks: [] });
+      byLemma.get(entry.lemma).marks.push(dotClass(scoreOf(progress, item.gr)));
+    }
+    return [...byLemma.values()].map(({ lemma, gloss, marks }) => ({
+      lemma, gloss,
+      dot: marks.every(m => m === "done") ? "done" : marks.some(m => m !== "") ? "mid" : ""
+    }));
+  }
+
+  /* ---------- verbs ---------- */
+
+  /* A verb card is a pair {gr, ru, deck} whose gr is the id "lemma|code".
+     Forms live in VERBS.items[id].cells: 6 cells (person) or 2 (number), null
+     for a form that does not exist. Tense order is the key order of items. */
+  const PERSON_LABELS = {
+    6: ["εγώ", "εσύ", "αυτός", "εμείς", "εσείς", "αυτοί"],
+    2: ["εσύ", "εσείς"]
+  };
+  const VARIANT_SEPARATOR = " / ";
+  const ARM_LABEL = "Нажмите ещё раз — прогресс будет стёрт";
+  const RESET_LABEL = "Сбросить прогресс";
+
+  const variantsOf = form => form.split(VARIANT_SEPARATOR).map(normalize);
+  const spellingsOf = form => form.split(VARIANT_SEPARATOR).map(v => v.normalize("NFC"));
+  const tenseCode = id => id.slice(id.lastIndexOf("|") + 1);
+
+  function verbCells(verbs, item) {
+    const cells = verbs.items[item.gr].cells;
+    const labels = PERSON_LABELS[cells.length];
+    const out = [];
+    cells.forEach((form, index) => {
+      if (form !== null) out.push({ index, label: labels[index], form });
+    });
+    return out;
+  }
+
+  function pickCell(cells, rnd = Math.random) {
+    return cells[Math.floor(rnd() * cells.length)];
+  }
+
+  /* ---------- card reverse: the verb paradigm ---------- */
+
+  const bareLetters = s => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+  const PERSON_ROWS = ["1", "2", "3"];
+  const ROW_SIZE = 6;
+
+  function classLabel(verbs, lemma) {
+    const id = Object.keys(verbs.items).find(key => verbs.items[key].lemma === lemma);
+    return id === undefined ? "" : verbs.classes[verbs.items[id].class] || "";
+  }
+
+  /* Accent-blind common part, at most the shortest variant minus one letter;
+     none when shorter than two letters or without two distinct variants. */
+  function commonLength(variants) {
+    const bare = variants.map(bareLetters);
+    if (new Set(bare).size < 2) return 0;
+    const cap = Math.min(...bare.map(v => v.length)) - 1;
+    let n = 0;
+    while (n < cap && bare.every(v => v[n] === bare[0][n])) n++;
+    return n < 2 ? 0 : n;
+  }
+
+  function splitAt(variant, letters) {
+    const text = variant.normalize("NFC");
+    let seen = 0, at = 0;
+    for (const ch of text) {
+      if (bareLetters(ch).length) {
+        if (seen === letters) break;
+        seen++;
+      }
+      at += ch.length;
+    }
+    return { head: text.slice(0, at), tail: text.slice(at) };
+  }
+
+  /* A block shares one common part across all variants of all its cells. */
+  function splitBlock(forms) {
+    const all = [];
+    for (const form of forms) if (form !== null) all.push(...form.split(VARIANT_SEPARATOR));
+    const letters = commonLength(all);
+    return forms.map(form => form === null ? null
+      : form.split(VARIANT_SEPARATOR).map(v => splitAt(v, letters)));
+  }
+
+  /* The item ids of a lemma by tense code. */
+  function lemmaItems(verbs, lemma) {
+    const ids = {};
+    for (const [id, entry] of Object.entries(verbs.items)) {
+      if (entry.lemma === lemma) ids[tenseCode(id)] = id;
+    }
+    return ids;
+  }
+
+  /* The split cells of a block, code after code. */
+  function blockParts(verbs, ids, block) {
+    const perCode = block.codes.map(code =>
+      ids[code] ? verbs.items[ids[code]].cells : new Array(block.size).fill(null));
+    return splitBlock([].concat(...perCode));
+  }
+
+  function verbParadigm(verbs, lemma, gloss) {
+    const ids = lemmaItems(verbs, lemma);
+    const blocks = verbs.blocks.map(block => {
+      const parts = blockParts(verbs, ids, block);
+      const vc = (codeIndex, cellIndex) => {
+        const variants = parts[codeIndex * block.size + cellIndex];
+        if (!variants) return null;
+        return { variants };
+      };
+      const rows = [];
+      if (block.size === ROW_SIZE) {
+        const half = ROW_SIZE / 2;
+        PERSON_ROWS.forEach((label, r) => rows.push({ label, cells: [vc(0, r), vc(0, r + half)] }));
+      } else {
+        block.codes.forEach((code, i) => rows.push({ label: block.labels[i], cells: [vc(i, 0), vc(i, 1)] }));
+      }
+      return { title: block.title, rows };
+    });
+    return { lemma, ru: gloss, classLabel: classLabel(verbs, lemma), blocks };
+  }
+
+  /* The reverse must show every built form of every lemma. */
+  function paradigmGaps(verbs) {
+    const first = {}, built = {};
+    const firstBlock = {};
+    verbs.blocks.forEach((block, i) => block.codes.forEach(code => { if (!(code in firstBlock)) firstBlock[code] = i; }));
+    for (const [id, entry] of Object.entries(verbs.items)) {
+      if (!(entry.lemma in first)) first[entry.lemma] = id;
+      built[entry.lemma] = (built[entry.lemma] || 0) + entry.cells.filter(f => f !== null).length;
+    }
+    const gaps = [];
+    for (const lemma of Object.keys(first)) {
+      const view = verbParadigm(verbs, lemma, "");
+      let shown = 0;
+      view.blocks.forEach((block, i) => {
+        block.rows.forEach((row, r) => {
+          const codes = verbs.blocks[i].codes;
+          const code = verbs.blocks[i].size === ROW_SIZE ? codes[0] : codes[r];
+          if (firstBlock[code] === i) shown += row.cells.filter(c => c !== null).length;
+        });
+      });
+      if (shown !== built[lemma]) gaps.push(lemma + ": " + shown + " of " + built[lemma] + " forms on the reverse");
+    }
+    return gaps;
+  }
+
+  /* ---------- card reverse: how a form is made (ADR-0033) ---------- */
+
+  const PATH_MODES = ["ru2gr", "type"];      // the modes that ask in Russian
+  const PATH_MASK = "…";
+  const PATH_NONE = "—";
+
+  function pathOffered(mode, verbs) {
+    return !!(verbs && verbs.derivation) && PATH_MODES.includes(mode);
+  }
+
+  /* Where the focus goes after a turn of the card (ADR-0035): "field", "release"
+     (off the card, so that Enter moves on) or "card" (left to the browser).
+     A click without a press count was made by a key. */
+  function focusAfterTurn({ mode, verbs, pointer, presses, answered = false }) {
+    if (mode !== "type" || !pathOffered(mode, verbs)) return "card";
+    if (pointer !== "mouse" || !presses) return "card";
+    return answered ? "release" : "field";
+  }
+
+  /* Where the focus goes when the forms page closes (ADR-0037). From the reverse
+     of a card: back to what held it at the press ("held"), or nowhere ("none"),
+     never to the link — letters typed next would miss the field, and Enter
+     would not reach the button under it. Any other link takes it itself. */
+  function focusAfterForms({ turned = false, held = false }) {
+    if (!turned) return "opener";
+    return held ? "held" : "none";
+  }
+
+  /* The tenses `code` is built on, root first; null when the table names a
+     tense it does not hold, or loops. */
+  function baseCodes(derivation, code) {
+    const has = c => Object.prototype.hasOwnProperty.call(derivation, c);
+    const chain = [];
+    for (let at = code; has(at); at = derivation[at].from) {
+      const from = derivation[at].from;
+      if (from === null) return chain;
+      if (from === code || chain.includes(from)) return null;
+      chain.unshift(from);
+    }
+    return null;
+  }
+
+  /* Every accepted answer of a form without its particle, accent-blind. */
+  function bareAnswers(verbs, forms, word) {
+    const out = new Set();
+    for (const a of forms.filter(x => x.ru === word.ru).concat([word])) {
+      variantsOf(verbs.items[a.id].cells[a.slot]).forEach(v => out.add(v));
+    }
+    return out;
+  }
+
+  /* The reverse of a question card: the three forms learnt by heart (the
+     first persons of verbs.triple, ADR-0038), the first person of each base
+     tense, the first person of the tense asked, the form.
+       - a form of the triple that does not exist reads "—";
+       - a base cell that does not exist is no step, and then no rule is shown;
+       - a step sharing a shown variant with a form of the triple or with a
+         step before it is dropped, and the form asked absorbs such a step
+         before it;
+       - before the answer the form is absent (`variants: null`), and a form
+         of the triple or a step that spells an accepted answer, particle
+         aside, is masked — the whole cell, whichever variant spells it. */
+  function formPath(verbs, decks, forms, word, answered = false) {
+    if (!verbs || !verbs.derivation || !verbs.triple || word.id === undefined) return null;
+    const code = tenseCode(word.id);
+    const bases = baseCodes(verbs.derivation, code);
+    const block = verbs.blocks.find(b => b.codes.includes(code));
+    if (!bases || !block) return null;
+    const ids = lemmaItems(verbs, word.lemma);
+    const firstOf = c => (ids[c] ? verbs.items[ids[c]].cells[0] : null);
+    const given = (id, index) => (verbs.given.cells[id] || []).includes(index);
+    const note = (id, index) => (given(id, index) ? verbs.given.note : "");
+    const deckName = c => (decks.find(d => d.id === c) || { name: "" }).name;
+    const answers = bareAnswers(verbs, forms, word);
+    const shownAs = (text, cell) => (!answered && variantsOf(cell).some(v => answers.has(v)) ? PATH_MASK : text);
+    const withLead = (c, cell) => withParticle(verbs.particle[c] || "", cell);
+
+    const seen = [];
+    const triple = verbs.triple.map(c => {
+      const cell = firstOf(c);
+      if (cell === null) return PATH_NONE;
+      seen.push(...variantsOf(withLead(c, cell)));
+      return shownAs(withLead(c, cell), cell);
+    });
+    const steps = [];
+    const wanted = bases.map(c => ({ code: c, label: deckName(c) }));
+    if (word.size === ROW_SIZE) wanted.push({ code, label: PERSON_LABELS[ROW_SIZE][0] });
+    for (const step of wanted) {
+      const cell = firstOf(step.code);
+      if (cell === null) continue;
+      const text = withLead(step.code, cell);
+      if (variantsOf(text).some(v => seen.includes(v))) continue;
+      seen.push(...variantsOf(text));
+      steps.push({ label: step.label, text, cell, note: note(ids[step.code], 0) });
+    }
+    while (steps.length && variantsOf(steps[steps.length - 1].text).some(v => word.variants.includes(v))) steps.pop();
+
+    const from = verbs.derivation[code].from;
+    const parts = blockParts(verbs, ids, block)[block.codes.indexOf(code) * block.size + word.slot];
+    const lead = word.particle ? word.particle + " " : "";
+    return {
+      gloss: word.gloss,
+      title: deckName(code) + " · " + PERSON_LABELS[word.size][word.slot],
+      rule: from === null || firstOf(from) !== null ? verbs.derivation[code].rule : "",
+      triple,
+      steps: steps.map(s => ({ label: s.label, text: shownAs(s.text, s.cell), note: s.note })),
+      last: {
+        label: PERSON_LABELS[word.size][word.slot],
+        variants: answered ? parts.map(v => ({ head: lead + v.head, tail: v.tail })) : null,
+        note: answered ? note(word.id, word.slot) : ""
+      }
+    };
+  }
+
+  /* The build gate of the reverse: a base that is no tense, a tense of the
+     triple that is no deck, a form without a path, a reverse that spells the
+     answer before it is given. Reads the triple and the steps as shown, not the masking rule. */
+  function pathGaps(verbs, decks, forms) {
+    const table = verbs.derivation || {};
+    const gaps = [];
+    for (const [code, entry] of Object.entries(table)) {
+      if (entry.from !== null && !Object.prototype.hasOwnProperty.call(table, entry.from)) {
+        gaps.push("derivation of " + code + " names " + entry.from + ", which is no tense");
+      }
+    }
+    for (const code of verbs.triple || []) {
+      if (!decks.some(d => d.id === code)) gaps.push("triple names " + code + ", which is no tense");
+    }
+    const particles = Object.values(verbs.particle).map(p => normalize(p) + " ");
+    const bare = v => {
+      const lead = particles.find(p => v.startsWith(p));
+      return lead ? v.slice(lead.length) : v;
+    };
+    for (const w of forms) {
+      const path = formPath(verbs, decks, forms, w);
+      if (!path) {
+        gaps.push(w.id + " " + w.gr + ": no path");
+        continue;
+      }
+      const accepted = new Set();
+      for (const a of forms) if (a.ru === w.ru) a.variants.forEach(v => accepted.add(bare(v)));
+      const told = path.triple.concat(path.steps.map(s => s.text))
+        .find(text => variantsOf(text).some(v => accepted.has(bare(v))));
+      if (told) gaps.push(w.id + " " + w.gr + ": the reverse shows " + told + " before the answer");
+    }
+    return gaps;
+  }
+
+  /* On the verb page reset takes two taps: the first arms and relabels, the
+     second wipes. Lesson decks wipe on one tap. */
+  function resetTap(armed, verbs) {
+    if (verbs && !armed) return { wipe: false, armed: true, label: ARM_LABEL };
+    return { wipe: true, armed: false, label: RESET_LABEL };
+  }
+
+  function pluralVerb(n) {
+    const last = n % 10, tens = n % 100;
+    if (last === 1 && tens !== 11) return "глагол";
+    if (last >= 2 && last <= 4 && (tens < 12 || tens > 14)) return "глагола";
+    return "глаголов";
+  }
+
+  /* Subtitle: the count and the deck sizes. */
+  function setSummary(words, verbs) {
+    const sizes = new Map();
+    for (const w of words) sizes.set(w.deck, (sizes.get(w.deck) || 0) + 1);
+    const split = [...sizes.values()].join(" + ");
+    if (!verbs) return words.length + " слов · " + split;
+    const lemmas = new Set(Object.values(verbs.items).map(e => e.lemma)).size;
+    return lemmas + " " + pluralVerb(lemmas) + " · " + split;
+  }
+
+  /* The lesson file to go back to, from `#from=<name>`. The hash is external
+     input: only greek-<key>.html is accepted — no path, no scheme, no dots. */
+  function backTarget(hash) {
+    const found = /^#from=(greek-[a-z0-9][a-z0-9-]*\.html)$/.exec(String(hash || ""));
+    return found ? found[1] : null;
+  }
+
+  return {
+    backTarget,
+    STREAK_LEARNED, STREAK_CAP, WEIGHTS, MIN_DECK, NET_TIMEOUT_MS,
+    buildWords, pickStartDeck, deckWords,
+    scoreOf, markWord, markAnswer, isLearned, isErrorWord, counts, weightFor,
+    normalize, acceptedForms, matches,
+    verdictText, dotClass, keyAction, OPTIONS_PER_QUESTION,
+    volatileMessage,
+    chooseChannel, voiceLabel, pickGreekVoice, loadVoiceMode, saveVoiceMode,
+    progressView, makeScheduler,
+    firstLetterHint,
+    weightedPool, pickWord, distractorPool, distractors, shuffle,
+    makeStore, verifyStore, loadProgress,
+    withTimeout, speakableText,
+    verbCells, pickCell,
+    classLabel, commonLength, splitBlock, verbParadigm, paradigmGaps,
+    pathOffered, focusAfterTurn, focusAfterForms, baseCodes, formPath, pathGaps,
+    resetTap, setSummary,
+    itemKey, formWords, formOf, formCandidates, optionTier, optionDraws, wrongOptions, hintFor, meaningText,
+    formsLinkShown, formsTarget, verbRows
+  };
+})();
+
+/* For node: `module` is undefined in a browser. */
+if (typeof module !== "undefined" && module.exports) module.exports = GreekCore;
+</script>
+
+<script>
+const DATA = {
+  "d01": [
+    [
+      "ο αγκώνας",
+      "локоть"
+    ],
+    [
+      "η παλάμη",
+      "ладонь"
+    ],
+    [
+      "ο παθολόγος",
+      "терапевт"
+    ],
+    [
+      "ο ορθοπαιδικός",
+      "ортопед, травматолог"
+    ],
+    [
+      "ο οφθαλμίατρος",
+      "окулист"
+    ],
+    [
+      "ο ωτορινολαρυγγολόγος (ωριλά)",
+      "ухо-горло-нос"
+    ],
+    [
+      "ο γυναικολόγος",
+      "гинеколог"
+    ],
+    [
+      "ο παιδίατρος",
+      "педиатр"
+    ],
+    [
+      "ο ακτινολόγος",
+      "рентгенолог"
+    ],
+    [
+      "ο δερματολόγος",
+      "дерматолог"
+    ],
+    [
+      "ο μικροβιολόγος",
+      "микробиолог"
+    ],
+    [
+      "ο καρδιολόγος",
+      "кардиолог"
+    ],
+    [
+      "ο χειρουργός",
+      "хирург"
+    ],
+    [
+      "ο ψυχίατρος",
+      "психиатр"
+    ],
+    [
+      "ο ομοιοπαθητικός",
+      "гомеопат"
+    ],
+    [
+      "κρυωμένος",
+      "простуженный"
+    ],
+    [
+      "κρυώνω",
+      "чувствовать холод"
+    ],
+    [
+      "το κρυολόγημα",
+      "простуда"
+    ],
+    [
+      "η γρίπη",
+      "грипп"
+    ],
+    [
+      "τα δέκατα",
+      "не очень высокая температура"
+    ],
+    [
+      "το συνάχι",
+      "насморк"
+    ],
+    [
+      "ο βήχας",
+      "кашель"
+    ],
+    [
+      "βήχω",
+      "кашлять"
+    ],
+    [
+      "φτερνίζομαι",
+      "чихать"
+    ],
+    [
+      "το ρίγος",
+      "озноб"
+    ],
+    [
+      "η ζάλη",
+      "головокружение"
+    ],
+    [
+      "ζαλίζομαι",
+      "испытывать головокружение"
+    ],
+    [
+      "το θερμόμετρο",
+      "термометр"
+    ],
+    [
+      "τα ούρα",
+      "моча"
+    ],
+    [
+      "η αντιβίωση (τα αντιβιοτικά)",
+      "антибиотик"
+    ],
+    [
+      "το σιρόπι",
+      "сироп"
+    ],
+    [
+      "τα αντιπυρετικά",
+      "жаропонижающее"
+    ],
+    [
+      "το εμβόλιο",
+      "прививка"
+    ],
+    [
+      "το κολλύριο",
+      "капли (для глаз)"
+    ],
+    [
+      "η αλοιφή",
+      "мазь"
+    ],
+    [
+      "η καρδιά",
+      "сердце"
+    ],
+    [
+      "η φαγούρα",
+      "зуд"
+    ],
+    [
+      "η ακτινογραφία",
+      "рентгеновский снимок"
+    ],
+    [
+      "η αναπνοή",
+      "дыхание"
+    ],
+    [
+      "βαθύς",
+      "глубокий"
+    ],
+    [
+      "η βρογχίτιδα",
+      "бронхит"
+    ],
+    [
+      "αλλεργικός",
+      "аллергичный"
+    ],
+    [
+      "ο πονόλαιμος",
+      "боль в горле"
+    ],
+    [
+      "Περαστικά!",
+      "Поправляйтесь!"
+    ]
+  ],
+  "d02": [
+    [
+      "οφείλω",
+      "должен"
+    ],
+    [
+      "ο ελέφαντας",
+      "слон"
+    ],
+    [
+      "το χάπι",
+      "таблетка"
+    ],
+    [
+      "χαμογελαστός",
+      "улыбчивый"
+    ],
+    [
+      "φοβισμένος",
+      "испуганный"
+    ],
+    [
+      "η εξαγωγή",
+      "удаление (зуба), экспорт"
+    ],
+    [
+      "τρέμω",
+      "дрожать"
+    ],
+    [
+      "το σπυράκι",
+      "прыщ"
+    ],
+    [
+      "η κοκκινίλα",
+      "покраснение"
+    ],
+    [
+      "χλιαρός",
+      "теплый"
+    ],
+    [
+      "αλλιώς",
+      "иначе"
+    ],
+    [
+      "διανυκτερεύω",
+      "дежурить ночью (заведение)"
+    ],
+    [
+      "τα εξωτερικά ιατρεία",
+      "поликлиника"
+    ],
+    [
+      "εφημερεύω",
+      "дежурить сутки"
+    ],
+    [
+      "τα επείγοντα",
+      "отделение скорой помощи"
+    ],
+    [
+      "ο καπνός",
+      "табак, дым"
+    ],
+    [
+      "βλάπτω",
+      "вредить"
+    ],
+    [
+      "πάντως",
+      "в любом случае"
+    ],
+    [
+      "η αρθρίτιδα",
+      "артрит"
+    ],
+    [
+      "το άσθμα",
+      "астма"
+    ],
+    [
+      "η επιληψία",
+      "эпилепсия"
+    ],
+    [
+      "λαχανιάζω",
+      "запыхаться"
+    ],
+    [
+      "η πάροδος",
+      "переулок"
+    ],
+    [
+      "η τουλίπα",
+      "тюльпан"
+    ],
+    [
+      "η μαρμελάδα",
+      "джем"
+    ],
+    [
+      "ο σεισμός",
+      "землетрясение"
+    ],
+    [
+      "ασφαλώς",
+      "безусловно"
+    ],
+    [
+      "ελβετικός",
+      "швейцарский"
+    ],
+    [
+      "το είδος",
+      "вид"
+    ],
+    [
+      "το εργαλείο",
+      "инструмент"
+    ],
+    [
+      "η εθνική (ομάδα)",
+      "сборная"
+    ],
+    [
+      "ανήκω",
+      "принадлежать"
+    ],
+    [
+      "η διατροφή",
+      "питание"
+    ],
+    [
+      "εξαρτάται / εξαρτώνται",
+      "зависит / зависят"
+    ],
+    [
+      "η ποικιλία",
+      "ассортимент, выбор"
+    ],
+    [
+      "η φράση",
+      "фраза"
+    ],
+    [
+      "η τρύπα",
+      "дыра"
+    ],
+    [
+      "το ταγέρ",
+      "костюм (женский)"
+    ],
+    [
+      "ο αλήτης",
+      "бродяга, хулиган"
+    ],
+    [
+      "το χτύπημα",
+      "удар"
+    ],
+    [
+      "γλυτώνω",
+      "спастись, избежать чего-либо плохого"
+    ],
+    [
+      "απλώνω",
+      "развешивать, раскладывать"
+    ],
+    [
+      "η ευχέρεια",
+      "возможность"
+    ],
+    [
+      "η βελόνα",
+      "игла"
+    ],
+    [
+      "η κλωστή",
+      "нитка"
+    ],
+    [
+      "το κουμπί",
+      "пуговица"
+    ],
+    [
+      "η έπαυλη",
+      "особняк"
+    ],
+    [
+      "το λαχείο",
+      "лотерейный билет"
+    ],
+    [
+      "η δεξίωση",
+      "банкет"
+    ],
+    [
+      "τα ακουστικά",
+      "наушники, аппарат для улучшения слуха"
+    ],
+    [
+      "το γιοτ",
+      "яхта"
+    ],
+    [
+      "ο προγραμματιστής",
+      "программист"
+    ],
+    [
+      "η ανακαίνιση",
+      "ремонт"
+    ]
+  ],
+  "d03": [
+    [
+      "αποτελεσματικός",
+      "эффективный"
+    ],
+    [
+      "παχυντικός",
+      "калорийный"
+    ],
+    [
+      "εργατικός",
+      "трудолюбивый"
+    ],
+    [
+      "εργατικός, εργάσιμος",
+      "рабочий"
+    ],
+    [
+      "φρόνιμος",
+      "послушный"
+    ],
+    [
+      "ωφέλιμος",
+      "полезный"
+    ],
+    [
+      "κουραστικός",
+      "утомительный"
+    ],
+    [
+      "μορφωμένος",
+      "образованный"
+    ],
+    [
+      "πονηρός",
+      "хитрый"
+    ],
+    [
+      "προσεκτικός",
+      "внимательный"
+    ],
+    [
+      "ισχυρός",
+      "мощный"
+    ],
+    [
+      "έμπειρος",
+      "опытный"
+    ],
+    [
+      "απαιτητικός",
+      "требовательный"
+    ],
+    [
+      "σπάνιος",
+      "редкий"
+    ],
+    [
+      "ταλαντούχος",
+      "талантливый"
+    ],
+    [
+      "λογικός",
+      "разумный"
+    ],
+    [
+      "χαζός",
+      "глупый"
+    ],
+    [
+      "διάσημος",
+      "известный"
+    ],
+    [
+      "προηγούμενος",
+      "предыдущий"
+    ],
+    [
+      "αληθινός",
+      "настоящий"
+    ],
+    [
+      "χρηματικός",
+      "денежный"
+    ],
+    [
+      "μοναδικός",
+      "единственный"
+    ],
+    [
+      "γειτονικός, διπλανός",
+      "соседний"
+    ],
+    [
+      "ντόπιος, τοπικός, εγχώριος",
+      "местный"
+    ],
+    [
+      "ανδρικός",
+      "мужской"
+    ],
+    [
+      "γυναικείος",
+      "женский"
+    ],
+    [
+      "κρατικός",
+      "государственный"
+    ],
+    [
+      "κυβερνητικός",
+      "правительственный"
+    ],
+    [
+      "ευρύχωρος",
+      "просторный"
+    ],
+    [
+      "λεπτός",
+      "тонкий"
+    ],
+    [
+      "οξύς, καυτερός, κοφτερός, αιχμηρός",
+      "острый"
+    ],
+    [
+      "πολύτιμος",
+      "драгоценный"
+    ],
+    [
+      "δοξασμένος, ξακουστός, ένδοξος",
+      "прославленный"
+    ],
+    [
+      "πρωτότυπος, ασυνήθιστος",
+      "оригинальный"
+    ],
+    [
+      "απαίσιος",
+      "отвратительный"
+    ],
+    [
+      "πολύπλοκος, περίπλοκος",
+      "запутанный"
+    ],
+    [
+      "σεμνός",
+      "скромный"
+    ],
+    [
+      "δραστήριος, ενεργός",
+      "активный"
+    ],
+    [
+      "άξιος",
+      "достойный"
+    ],
+    [
+      "άδειος, κενός",
+      "пустой"
+    ]
+  ],
+  "d04": [
+    [
+      "στενός",
+      "узкий"
+    ],
+    [
+      "πυκνός, πηκτός",
+      "густой"
+    ],
+    [
+      "βολικός, άνετος, αναπαυτικός",
+      "удобный"
+    ],
+    [
+      "υπόλοιπος",
+      "остальной"
+    ],
+    [
+      "υπεύθυνος",
+      "ответственный"
+    ],
+    [
+      "ανεύθυνος",
+      "безответственный"
+    ],
+    [
+      "παράξενος, περίεργος",
+      "странный"
+    ],
+    [
+      "επιπόλαιος",
+      "легкомысленный"
+    ],
+    [
+      "ευχάριστος",
+      "приятный"
+    ],
+    [
+      "ενθουσιασμένος",
+      "восторженный"
+    ],
+    [
+      "φυσικός",
+      "природный"
+    ],
+    [
+      "αμέτρητος",
+      "бесчисленный"
+    ],
+    [
+      "πρώην",
+      "бывший"
+    ],
+    [
+      "ορεινός",
+      "горный"
+    ],
+    [
+      "κατοικήσιμος",
+      "обитаемый"
+    ],
+    [
+      "κρυφός",
+      "тайный"
+    ],
+    [
+      "πολιτιστικός, πολιτισμένος",
+      "культурный"
+    ],
+    [
+      "ασημένιος, αργυρός",
+      "серебряный"
+    ],
+    [
+      "ύποπτος",
+      "подозрительный"
+    ],
+    [
+      "καλλιτεχνικός",
+      "художественный"
+    ],
+    [
+      "σπουδαίος, σημαντικός",
+      "значительный"
+    ],
+    [
+      "πνευματικός",
+      "духовный"
+    ],
+    [
+      "διοικητικός",
+      "административный"
+    ],
+    [
+      "οικονομικός",
+      "экономический"
+    ],
+    [
+      "περιορισμένος",
+      "ограниченный"
+    ],
+    [
+      "πολιτικός",
+      "политический"
+    ],
+    [
+      "ιδιαίτερος",
+      "особый"
+    ],
+    [
+      "ειδικός",
+      "специальный"
+    ],
+    [
+      "άριστος",
+      "отличный"
+    ],
+    [
+      "διαφορετικός",
+      "различный"
+    ],
+    [
+      "γενικός",
+      "генеральный"
+    ],
+    [
+      "εύθυμος, χαρωπός, χαρούμενος",
+      "веселый"
+    ],
+    [
+      "άγνωστος",
+      "незнакомый"
+    ],
+    [
+      "λερωμένος, βρώμικος",
+      "грязный"
+    ],
+    [
+      "επιστημονικός",
+      "научный"
+    ],
+    [
+      "άγριος",
+      "дикий"
+    ],
+    [
+      "νυχτερινός",
+      "ночной"
+    ],
+    [
+      "κοινός",
+      "общий"
+    ],
+    [
+      "ευσυνείδητος",
+      "сознательный"
+    ],
+    [
+      "επαγγελματικός",
+      "профессиональный"
+    ]
+  ]
+};
+const DECKS = [
+  {
+    "id": "d01",
+    "name": "Тело, врачи, симптомы, лекарства"
+  },
+  {
+    "id": "d02",
+    "name": "Больница и остальная лексика главы"
+  },
+  {
+    "id": "d03",
+    "name": "Прилагательные · часть 1"
+  },
+  {
+    "id": "d04",
+    "name": "Прилагательные · часть 2"
+  },
+  {
+    "id": "all",
+    "name": "Всё вместе"
+  },
+  {
+    "id": "errors",
+    "name": "Мои ошибки"
+  }
+];
+const VERBS = null;
+const FORMS = {
+  "classes": {
+    "w": "1-е спряжение",
+    "vw": "1-е спряжение",
+    "as": "2-е спряжение, тип -άς",
+    "eis": "2-е спряжение, тип -είς",
+    "mai": "на -ομαι"
+  },
+  "blocks": [
+    {
+      "title": "Ενεστώτας",
+      "size": 6,
+      "codes": [
+        "pres"
+      ]
+    },
+    {
+      "title": "Παρατατικός",
+      "size": 6,
+      "codes": [
+        "impf"
+      ]
+    },
+    {
+      "title": "Αόριστος",
+      "size": 6,
+      "codes": [
+        "aor"
+      ]
+    },
+    {
+      "title": "Μέλλοντας εξακολουθητικός · θα",
+      "size": 6,
+      "codes": [
+        "fut_cont"
+      ]
+    },
+    {
+      "title": "Μέλλοντας στιγμιαίος · θα",
+      "size": 6,
+      "codes": [
+        "fut"
+      ]
+    },
+    {
+      "title": "Υποτακτική · να",
+      "size": 6,
+      "codes": [
+        "fut"
+      ]
+    },
+    {
+      "title": "Προστακτική",
+      "size": 2,
+      "codes": [
+        "imp_pres",
+        "imp_aor"
+      ],
+      "labels": [
+        "ενεστ.",
+        "αορ."
+      ]
+    }
+  ],
+  "items": {
+    "κρυώνω|pres": {
+      "lemma": "κρυώνω",
+      "class": "w",
+      "cells": [
+        "κρυώνω",
+        "κρυώνεις",
+        "κρυώνει",
+        "κρυώνουμε",
+        "κρυώνετε",
+        "κρυώνουν"
+      ]
+    },
+    "βήχω|pres": {
+      "lemma": "βήχω",
+      "class": "w",
+      "cells": [
+        "βήχω",
+        "βήχεις",
+        "βήχει",
+        "βήχουμε",
+        "βήχετε",
+        "βήχουν"
+      ]
+    },
+    "φτερνίζομαι|pres": {
+      "lemma": "φτερνίζομαι",
+      "class": "mai",
+      "cells": [
+        "φτερνίζομαι",
+        "φτερνίζεσαι",
+        "φτερνίζεται",
+        "φτερνιζόμαστε",
+        "φτερνίζεστε",
+        "φτερνίζονται"
+      ]
+    },
+    "ζαλίζομαι|pres": {
+      "lemma": "ζαλίζομαι",
+      "class": "mai",
+      "cells": [
+        "ζαλίζομαι",
+        "ζαλίζεσαι",
+        "ζαλίζεται",
+        "ζαλιζόμαστε",
+        "ζαλίζεστε",
+        "ζαλίζονται"
+      ]
+    },
+    "οφείλω|pres": {
+      "lemma": "οφείλω",
+      "class": "w",
+      "cells": [
+        "οφείλω",
+        "οφείλεις",
+        "οφείλει",
+        "οφείλουμε",
+        "οφείλετε",
+        "οφείλουν"
+      ]
+    },
+    "τρέμω|pres": {
+      "lemma": "τρέμω",
+      "class": "w",
+      "cells": [
+        "τρέμω",
+        "τρέμεις",
+        "τρέμει",
+        "τρέμουμε",
+        "τρέμετε",
+        "τρέμουν"
+      ]
+    },
+    "διανυκτερεύω|pres": {
+      "lemma": "διανυκτερεύω",
+      "class": "w",
+      "cells": [
+        "διανυκτερεύω",
+        "διανυκτερεύεις",
+        "διανυκτερεύει",
+        "διανυκτερεύουμε",
+        "διανυκτερεύετε",
+        "διανυκτερεύουν"
+      ]
+    },
+    "εφημερεύω|pres": {
+      "lemma": "εφημερεύω",
+      "class": "w",
+      "cells": [
+        "εφημερεύω",
+        "εφημερεύεις",
+        "εφημερεύει",
+        "εφημερεύουμε",
+        "εφημερεύετε",
+        "εφημερεύουν"
+      ]
+    },
+    "βλάπτω|pres": {
+      "lemma": "βλάπτω",
+      "class": "w",
+      "cells": [
+        "βλάπτω",
+        "βλάπτεις",
+        "βλάπτει",
+        "βλάπτουμε",
+        "βλάπτετε",
+        "βλάπτουν"
+      ]
+    },
+    "λαχανιάζω|pres": {
+      "lemma": "λαχανιάζω",
+      "class": "w",
+      "cells": [
+        "λαχανιάζω",
+        "λαχανιάζεις",
+        "λαχανιάζει",
+        "λαχανιάζουμε",
+        "λαχανιάζετε",
+        "λαχανιάζουν"
+      ]
+    },
+    "ανήκω|pres": {
+      "lemma": "ανήκω",
+      "class": "w",
+      "cells": [
+        "ανήκω",
+        "ανήκεις",
+        "ανήκει",
+        "ανήκουμε",
+        "ανήκετε",
+        "ανήκουν"
+      ]
+    },
+    "εξαρτώμαι|pres": {
+      "lemma": "εξαρτώμαι",
+      "class": "mai",
+      "cells": [
+        "εξαρτώμαι",
+        "εξαρτάσαι",
+        "εξαρτάται",
+        "εξαρτόμαστε",
+        "εξαρτάστε",
+        "εξαρτώνται"
+      ]
+    },
+    "γλυτώνω|pres": {
+      "lemma": "γλυτώνω",
+      "class": "w",
+      "cells": [
+        "γλυτώνω",
+        "γλυτώνεις",
+        "γλυτώνει",
+        "γλυτώνουμε",
+        "γλυτώνετε",
+        "γλυτώνουν"
+      ]
+    },
+    "απλώνω|pres": {
+      "lemma": "απλώνω",
+      "class": "w",
+      "cells": [
+        "απλώνω",
+        "απλώνεις",
+        "απλώνει",
+        "απλώνουμε",
+        "απλώνετε",
+        "απλώνουν"
+      ]
+    },
+    "κρυώνω|impf": {
+      "lemma": "κρυώνω",
+      "class": "w",
+      "cells": [
+        "κρύωνα",
+        "κρύωνες",
+        "κρύωνε",
+        "κρυώναμε",
+        "κρυώνατε",
+        "κρύωναν"
+      ]
+    },
+    "βήχω|impf": {
+      "lemma": "βήχω",
+      "class": "w",
+      "cells": [
+        "έβηχα",
+        "έβηχες",
+        "έβηχε",
+        "βήχαμε",
+        "βήχατε",
+        "έβηχαν"
+      ]
+    },
+    "φτερνίζομαι|impf": {
+      "lemma": "φτερνίζομαι",
+      "class": "mai",
+      "cells": [
+        "φτερνιζόμουν",
+        "φτερνιζόσουν",
+        "φτερνιζόταν",
+        "φτερνιζόμασταν",
+        "φτερνιζόσασταν",
+        "φτερνίζονταν / φτερνιζόντουσαν"
+      ]
+    },
+    "ζαλίζομαι|impf": {
+      "lemma": "ζαλίζομαι",
+      "class": "mai",
+      "cells": [
+        "ζαλιζόμουν",
+        "ζαλιζόσουν",
+        "ζαλιζόταν",
+        "ζαλιζόμασταν",
+        "ζαλιζόσασταν",
+        "ζαλίζονταν / ζαλιζόντουσαν"
+      ]
+    },
+    "οφείλω|impf": {
+      "lemma": "οφείλω",
+      "class": "w",
+      "cells": [
+        "όφειλα",
+        "όφειλες",
+        "όφειλε",
+        "οφείλαμε",
+        "οφείλατε",
+        "όφειλαν"
+      ]
+    },
+    "τρέμω|impf": {
+      "lemma": "τρέμω",
+      "class": "w",
+      "cells": [
+        "έτρεμα",
+        "έτρεμες",
+        "έτρεμε",
+        "τρέμαμε",
+        "τρέματε",
+        "έτρεμαν"
+      ]
+    },
+    "διανυκτερεύω|impf": {
+      "lemma": "διανυκτερεύω",
+      "class": "w",
+      "cells": [
+        "διανυκτέρευα",
+        "διανυκτέρευες",
+        "διανυκτέρευε",
+        "διανυκτερεύαμε",
+        "διανυκτερεύατε",
+        "διανυκτέρευαν"
+      ]
+    },
+    "εφημερεύω|impf": {
+      "lemma": "εφημερεύω",
+      "class": "w",
+      "cells": [
+        "εφημέρευα",
+        "εφημέρευες",
+        "εφημέρευε",
+        "εφημερεύαμε",
+        "εφημερεύατε",
+        "εφημέρευαν"
+      ]
+    },
+    "βλάπτω|impf": {
+      "lemma": "βλάπτω",
+      "class": "w",
+      "cells": [
+        "έβλαπτα",
+        "έβλαπτες",
+        "έβλαπτε",
+        "βλάπταμε",
+        "βλάπτατε",
+        "έβλαπταν"
+      ]
+    },
+    "λαχανιάζω|impf": {
+      "lemma": "λαχανιάζω",
+      "class": "w",
+      "cells": [
+        "λαχάνιαζα",
+        "λαχάνιαζες",
+        "λαχάνιαζε",
+        "λαχανιάζαμε",
+        "λαχανιάζατε",
+        "λαχάνιαζαν"
+      ]
+    },
+    "ανήκω|impf": {
+      "lemma": "ανήκω",
+      "class": "w",
+      "cells": [
+        "ανήκα",
+        "ανήκες",
+        "ανήκε",
+        "ανήκαμε",
+        "ανήκατε",
+        "ανήκαν"
+      ]
+    },
+    "εξαρτώμαι|impf": {
+      "lemma": "εξαρτώμαι",
+      "class": "mai",
+      "cells": [
+        "εξαρτιόμουν",
+        "εξαρτιόσουν",
+        "εξαρτιόταν",
+        "εξαρτιόμασταν",
+        "εξαρτιόσασταν",
+        "εξαρτιόντουσαν / εξαρτιόνταν"
+      ]
+    },
+    "γλυτώνω|impf": {
+      "lemma": "γλυτώνω",
+      "class": "w",
+      "cells": [
+        "γλύτωνα",
+        "γλύτωνες",
+        "γλύτωνε",
+        "γλυτώναμε",
+        "γλυτώνατε",
+        "γλύτωναν"
+      ]
+    },
+    "απλώνω|impf": {
+      "lemma": "απλώνω",
+      "class": "w",
+      "cells": [
+        "άπλωνα",
+        "άπλωνες",
+        "άπλωνε",
+        "απλώναμε",
+        "απλώνατε",
+        "άπλωναν"
+      ]
+    },
+    "κρυώνω|aor": {
+      "lemma": "κρυώνω",
+      "class": "w",
+      "cells": [
+        "κρύωσα",
+        "κρύωσες",
+        "κρύωσε",
+        "κρυώσαμε",
+        "κρυώσατε",
+        "κρύωσαν"
+      ]
+    },
+    "βήχω|aor": {
+      "lemma": "βήχω",
+      "class": "w",
+      "cells": [
+        "έβηξα",
+        "έβηξες",
+        "έβηξε",
+        "βήξαμε",
+        "βήξατε",
+        "έβηξαν"
+      ]
+    },
+    "φτερνίζομαι|aor": {
+      "lemma": "φτερνίζομαι",
+      "class": "mai",
+      "cells": [
+        "φτερνίστηκα",
+        "φτερνίστηκες",
+        "φτερνίστηκε",
+        "φτερνιστήκαμε",
+        "φτερνιστήκατε",
+        "φτερνίστηκαν"
+      ]
+    },
+    "ζαλίζομαι|aor": {
+      "lemma": "ζαλίζομαι",
+      "class": "mai",
+      "cells": [
+        "ζαλίστηκα",
+        "ζαλίστηκες",
+        "ζαλίστηκε",
+        "ζαλιστήκαμε",
+        "ζαλιστήκατε",
+        "ζαλίστηκαν"
+      ]
+    },
+    "τρέμω|aor": {
+      "lemma": "τρέμω",
+      "class": "w",
+      "cells": [
+        "έτρεμα",
+        "έτρεμες",
+        "έτρεμε",
+        "τρέμαμε",
+        "τρέματε",
+        "έτρεμαν"
+      ]
+    },
+    "διανυκτερεύω|aor": {
+      "lemma": "διανυκτερεύω",
+      "class": "w",
+      "cells": [
+        "διανυκτέρευσα",
+        "διανυκτέρευσες",
+        "διανυκτέρευσε",
+        "διανυκτερεύσαμε",
+        "διανυκτερεύσατε",
+        "διανυκτέρευσαν"
+      ]
+    },
+    "εφημερεύω|aor": {
+      "lemma": "εφημερεύω",
+      "class": "w",
+      "cells": [
+        "εφημέρευσα",
+        "εφημέρευσες",
+        "εφημέρευσε",
+        "εφημερεύσαμε",
+        "εφημερεύσατε",
+        "εφημέρευσαν"
+      ]
+    },
+    "βλάπτω|aor": {
+      "lemma": "βλάπτω",
+      "class": "w",
+      "cells": [
+        "έβλαψα",
+        "έβλαψες",
+        "έβλαψε",
+        "βλάψαμε",
+        "βλάψατε",
+        "έβλαψαν"
+      ]
+    },
+    "λαχανιάζω|aor": {
+      "lemma": "λαχανιάζω",
+      "class": "w",
+      "cells": [
+        "λαχάνιασα",
+        "λαχάνιασες",
+        "λαχάνιασε",
+        "λαχανιάσαμε",
+        "λαχανιάσατε",
+        "λαχάνιασαν"
+      ]
+    },
+    "εξαρτώμαι|aor": {
+      "lemma": "εξαρτώμαι",
+      "class": "mai",
+      "cells": [
+        "εξαρτήθηκα",
+        "εξαρτήθηκες",
+        "εξαρτήθηκε",
+        "εξαρτηθήκαμε",
+        "εξαρτηθήκατε",
+        "εξαρτήθηκαν"
+      ]
+    },
+    "γλυτώνω|aor": {
+      "lemma": "γλυτώνω",
+      "class": "w",
+      "cells": [
+        "γλύτωσα",
+        "γλύτωσες",
+        "γλύτωσε",
+        "γλυτώσαμε",
+        "γλυτώσατε",
+        "γλύτωσαν"
+      ]
+    },
+    "απλώνω|aor": {
+      "lemma": "απλώνω",
+      "class": "w",
+      "cells": [
+        "άπλωσα",
+        "άπλωσες",
+        "άπλωσε",
+        "απλώσαμε",
+        "απλώσατε",
+        "άπλωσαν"
+      ]
+    },
+    "κρυώνω|fut_cont": {
+      "lemma": "κρυώνω",
+      "class": "w",
+      "cells": [
+        "κρυώνω",
+        "κρυώνεις",
+        "κρυώνει",
+        "κρυώνουμε",
+        "κρυώνετε",
+        "κρυώνουν"
+      ]
+    },
+    "βήχω|fut_cont": {
+      "lemma": "βήχω",
+      "class": "w",
+      "cells": [
+        "βήχω",
+        "βήχεις",
+        "βήχει",
+        "βήχουμε",
+        "βήχετε",
+        "βήχουν"
+      ]
+    },
+    "φτερνίζομαι|fut_cont": {
+      "lemma": "φτερνίζομαι",
+      "class": "mai",
+      "cells": [
+        "φτερνίζομαι",
+        "φτερνίζεσαι",
+        "φτερνίζεται",
+        "φτερνιζόμαστε",
+        "φτερνίζεστε",
+        "φτερνίζονται"
+      ]
+    },
+    "ζαλίζομαι|fut_cont": {
+      "lemma": "ζαλίζομαι",
+      "class": "mai",
+      "cells": [
+        "ζαλίζομαι",
+        "ζαλίζεσαι",
+        "ζαλίζεται",
+        "ζαλιζόμαστε",
+        "ζαλίζεστε",
+        "ζαλίζονται"
+      ]
+    },
+    "οφείλω|fut_cont": {
+      "lemma": "οφείλω",
+      "class": "w",
+      "cells": [
+        "οφείλω",
+        "οφείλεις",
+        "οφείλει",
+        "οφείλουμε",
+        "οφείλετε",
+        "οφείλουν"
+      ]
+    },
+    "τρέμω|fut_cont": {
+      "lemma": "τρέμω",
+      "class": "w",
+      "cells": [
+        "τρέμω",
+        "τρέμεις",
+        "τρέμει",
+        "τρέμουμε",
+        "τρέμετε",
+        "τρέμουν"
+      ]
+    },
+    "διανυκτερεύω|fut_cont": {
+      "lemma": "διανυκτερεύω",
+      "class": "w",
+      "cells": [
+        "διανυκτερεύω",
+        "διανυκτερεύεις",
+        "διανυκτερεύει",
+        "διανυκτερεύουμε",
+        "διανυκτερεύετε",
+        "διανυκτερεύουν"
+      ]
+    },
+    "εφημερεύω|fut_cont": {
+      "lemma": "εφημερεύω",
+      "class": "w",
+      "cells": [
+        "εφημερεύω",
+        "εφημερεύεις",
+        "εφημερεύει",
+        "εφημερεύουμε",
+        "εφημερεύετε",
+        "εφημερεύουν"
+      ]
+    },
+    "βλάπτω|fut_cont": {
+      "lemma": "βλάπτω",
+      "class": "w",
+      "cells": [
+        "βλάπτω",
+        "βλάπτεις",
+        "βλάπτει",
+        "βλάπτουμε",
+        "βλάπτετε",
+        "βλάπτουν"
+      ]
+    },
+    "λαχανιάζω|fut_cont": {
+      "lemma": "λαχανιάζω",
+      "class": "w",
+      "cells": [
+        "λαχανιάζω",
+        "λαχανιάζεις",
+        "λαχανιάζει",
+        "λαχανιάζουμε",
+        "λαχανιάζετε",
+        "λαχανιάζουν"
+      ]
+    },
+    "ανήκω|fut_cont": {
+      "lemma": "ανήκω",
+      "class": "w",
+      "cells": [
+        "ανήκω",
+        "ανήκεις",
+        "ανήκει",
+        "ανήκουμε",
+        "ανήκετε",
+        "ανήκουν"
+      ]
+    },
+    "εξαρτώμαι|fut_cont": {
+      "lemma": "εξαρτώμαι",
+      "class": "mai",
+      "cells": [
+        "εξαρτώμαι",
+        "εξαρτάσαι",
+        "εξαρτάται",
+        "εξαρτόμαστε",
+        "εξαρτάστε",
+        "εξαρτώνται"
+      ]
+    },
+    "γλυτώνω|fut_cont": {
+      "lemma": "γλυτώνω",
+      "class": "w",
+      "cells": [
+        "γλυτώνω",
+        "γλυτώνεις",
+        "γλυτώνει",
+        "γλυτώνουμε",
+        "γλυτώνετε",
+        "γλυτώνουν"
+      ]
+    },
+    "απλώνω|fut_cont": {
+      "lemma": "απλώνω",
+      "class": "w",
+      "cells": [
+        "απλώνω",
+        "απλώνεις",
+        "απλώνει",
+        "απλώνουμε",
+        "απλώνετε",
+        "απλώνουν"
+      ]
+    },
+    "κρυώνω|fut": {
+      "lemma": "κρυώνω",
+      "class": "w",
+      "cells": [
+        "κρυώσω",
+        "κρυώσεις",
+        "κρυώσει",
+        "κρυώσουμε",
+        "κρυώσετε",
+        "κρυώσουν"
+      ]
+    },
+    "βήχω|fut": {
+      "lemma": "βήχω",
+      "class": "w",
+      "cells": [
+        "βήξω",
+        "βήξεις",
+        "βήξει",
+        "βήξουμε",
+        "βήξετε",
+        "βήξουν"
+      ]
+    },
+    "φτερνίζομαι|fut": {
+      "lemma": "φτερνίζομαι",
+      "class": "mai",
+      "cells": [
+        "φτερνιστώ",
+        "φτερνιστείς",
+        "φτερνιστεί",
+        "φτερνιστούμε",
+        "φτερνιστείτε",
+        "φτερνιστούν"
+      ]
+    },
+    "ζαλίζομαι|fut": {
+      "lemma": "ζαλίζομαι",
+      "class": "mai",
+      "cells": [
+        "ζαλιστώ",
+        "ζαλιστείς",
+        "ζαλιστεί",
+        "ζαλιστούμε",
+        "ζαλιστείτε",
+        "ζαλιστούν"
+      ]
+    },
+    "οφείλω|fut": {
+      "lemma": "οφείλω",
+      "class": "w",
+      "cells": [
+        "οφείλω",
+        "οφείλεις",
+        "οφείλει",
+        "οφείλουμε",
+        "οφείλετε",
+        "οφείλουν"
+      ]
+    },
+    "τρέμω|fut": {
+      "lemma": "τρέμω",
+      "class": "w",
+      "cells": [
+        "τρέμω",
+        "τρέμεις",
+        "τρέμει",
+        "τρέμουμε",
+        "τρέμετε",
+        "τρέμουν"
+      ]
+    },
+    "διανυκτερεύω|fut": {
+      "lemma": "διανυκτερεύω",
+      "class": "w",
+      "cells": [
+        "διανυκτερεύσω",
+        "διανυκτερεύσεις",
+        "διανυκτερεύσει",
+        "διανυκτερεύσουμε",
+        "διανυκτερεύσετε",
+        "διανυκτερεύσουν"
+      ]
+    },
+    "εφημερεύω|fut": {
+      "lemma": "εφημερεύω",
+      "class": "w",
+      "cells": [
+        "εφημερεύσω",
+        "εφημερεύσεις",
+        "εφημερεύσει",
+        "εφημερεύσουμε",
+        "εφημερεύσετε",
+        "εφημερεύσουν"
+      ]
+    },
+    "βλάπτω|fut": {
+      "lemma": "βλάπτω",
+      "class": "w",
+      "cells": [
+        "βλάψω",
+        "βλάψεις",
+        "βλάψει",
+        "βλάψουμε",
+        "βλάψετε",
+        "βλάψουν"
+      ]
+    },
+    "λαχανιάζω|fut": {
+      "lemma": "λαχανιάζω",
+      "class": "w",
+      "cells": [
+        "λαχανιάσω",
+        "λαχανιάσεις",
+        "λαχανιάσει",
+        "λαχανιάσουμε",
+        "λαχανιάσετε",
+        "λαχανιάσουν"
+      ]
+    },
+    "ανήκω|fut": {
+      "lemma": "ανήκω",
+      "class": "w",
+      "cells": [
+        "ανήκω",
+        "ανήκεις",
+        "ανήκει",
+        "ανήκουμε",
+        "ανήκετε",
+        "ανήκουν"
+      ]
+    },
+    "εξαρτώμαι|fut": {
+      "lemma": "εξαρτώμαι",
+      "class": "mai",
+      "cells": [
+        "εξαρτηθώ",
+        "εξαρτηθείς",
+        "εξαρτηθεί",
+        "εξαρτηθούμε",
+        "εξαρτηθείτε",
+        "εξαρτηθούν"
+      ]
+    },
+    "γλυτώνω|fut": {
+      "lemma": "γλυτώνω",
+      "class": "w",
+      "cells": [
+        "γλυτώσω",
+        "γλυτώσεις",
+        "γλυτώσει",
+        "γλυτώσουμε",
+        "γλυτώσετε",
+        "γλυτώσουν"
+      ]
+    },
+    "απλώνω|fut": {
+      "lemma": "απλώνω",
+      "class": "w",
+      "cells": [
+        "απλώσω",
+        "απλώσεις",
+        "απλώσει",
+        "απλώσουμε",
+        "απλώσετε",
+        "απλώσουν"
+      ]
+    },
+    "κρυώνω|imp_pres": {
+      "lemma": "κρυώνω",
+      "class": "w",
+      "cells": [
+        "κρύωνε",
+        "κρυώνετε"
+      ]
+    },
+    "βήχω|imp_pres": {
+      "lemma": "βήχω",
+      "class": "w",
+      "cells": [
+        "βήχε",
+        "βήχετε"
+      ]
+    },
+    "φτερνίζομαι|imp_pres": {
+      "lemma": "φτερνίζομαι",
+      "class": "mai",
+      "cells": [
+        "φτερνίζου",
+        "φτερνίζεστε"
+      ]
+    },
+    "ζαλίζομαι|imp_pres": {
+      "lemma": "ζαλίζομαι",
+      "class": "mai",
+      "cells": [
+        "ζαλίζου",
+        "ζαλίζεστε"
+      ]
+    },
+    "τρέμω|imp_pres": {
+      "lemma": "τρέμω",
+      "class": "w",
+      "cells": [
+        "τρέμε",
+        "τρέμετε"
+      ]
+    },
+    "διανυκτερεύω|imp_pres": {
+      "lemma": "διανυκτερεύω",
+      "class": "w",
+      "cells": [
+        "διανυκτέρευε",
+        "διανυκτερεύετε"
+      ]
+    },
+    "εφημερεύω|imp_pres": {
+      "lemma": "εφημερεύω",
+      "class": "w",
+      "cells": [
+        "εφημέρευε",
+        "εφημερεύετε"
+      ]
+    },
+    "βλάπτω|imp_pres": {
+      "lemma": "βλάπτω",
+      "class": "w",
+      "cells": [
+        "βλάπτε",
+        "βλάπτετε"
+      ]
+    },
+    "λαχανιάζω|imp_pres": {
+      "lemma": "λαχανιάζω",
+      "class": "w",
+      "cells": [
+        "λαχάνιαζε",
+        "λαχανιάζετε"
+      ]
+    },
+    "γλυτώνω|imp_pres": {
+      "lemma": "γλυτώνω",
+      "class": "w",
+      "cells": [
+        "γλύτωνε",
+        "γλυτώνετε"
+      ]
+    },
+    "απλώνω|imp_pres": {
+      "lemma": "απλώνω",
+      "class": "w",
+      "cells": [
+        "άπλωνε",
+        "απλώνετε"
+      ]
+    },
+    "κρυώνω|imp_aor": {
+      "lemma": "κρυώνω",
+      "class": "w",
+      "cells": [
+        "κρύωσε",
+        "κρυώστε"
+      ]
+    },
+    "βήχω|imp_aor": {
+      "lemma": "βήχω",
+      "class": "w",
+      "cells": [
+        "βήξε",
+        "βήξτε"
+      ]
+    },
+    "φτερνίζομαι|imp_aor": {
+      "lemma": "φτερνίζομαι",
+      "class": "mai",
+      "cells": [
+        "φτερνίσου",
+        "φτερνιστείτε"
+      ]
+    },
+    "ζαλίζομαι|imp_aor": {
+      "lemma": "ζαλίζομαι",
+      "class": "mai",
+      "cells": [
+        "ζαλίσου",
+        "ζαλιστείτε"
+      ]
+    },
+    "τρέμω|imp_aor": {
+      "lemma": "τρέμω",
+      "class": "w",
+      "cells": [
+        "τρέμε",
+        "τρέμετε"
+      ]
+    },
+    "διανυκτερεύω|imp_aor": {
+      "lemma": "διανυκτερεύω",
+      "class": "w",
+      "cells": [
+        "διανυκτέρευσε",
+        "διανυκτερεύστε"
+      ]
+    },
+    "εφημερεύω|imp_aor": {
+      "lemma": "εφημερεύω",
+      "class": "w",
+      "cells": [
+        "εφημέρευσε",
+        "εφημερεύστε"
+      ]
+    },
+    "βλάπτω|imp_aor": {
+      "lemma": "βλάπτω",
+      "class": "w",
+      "cells": [
+        "βλάψε",
+        "βλάψτε"
+      ]
+    },
+    "λαχανιάζω|imp_aor": {
+      "lemma": "λαχανιάζω",
+      "class": "w",
+      "cells": [
+        "λαχάνιασε",
+        "λαχανιάστε"
+      ]
+    },
+    "γλυτώνω|imp_aor": {
+      "lemma": "γλυτώνω",
+      "class": "w",
+      "cells": [
+        "γλύτωσε",
+        "γλυτώστε"
+      ]
+    },
+    "απλώνω|imp_aor": {
+      "lemma": "απλώνω",
+      "class": "w",
+      "cells": [
+        "άπλωσε",
+        "απλώστε"
+      ]
+    }
+  },
+  "links": {
+    "κρυώνω": "κρυώνω",
+    "βήχω": "βήχω",
+    "φτερνίζομαι": "φτερνίζομαι",
+    "ζαλίζομαι": "ζαλίζομαι",
+    "οφείλω": "οφείλω",
+    "τρέμω": "τρέμω",
+    "διανυκτερεύω": "διανυκτερεύω",
+    "εφημερεύω": "εφημερεύω",
+    "βλάπτω": "βλάπτω",
+    "λαχανιάζω": "λαχανιάζω",
+    "ανήκω": "ανήκω",
+    "εξαρτάται / εξαρτώνται": "εξαρτώμαι",
+    "γλυτώνω": "γλυτώνω",
+    "απλώνω": "απλώνω"
+  }
+};
+const SIBLING_HREF = "greek-verbs.html#from=greek-u18.html";
+
+const MODES = [
+  {id:"flash", name:"Карточки"},
+  {id:"gr2ru", name:"Греч. → рус."},
+  {id:"ru2gr", name:"Рус. → греч."},
+  {id:"audio", name:"На слух"},
+  {id:"type",  name:"Написать"},
+  {id:"list",  name:"Список"}
+];
+
+const WORDS = GreekCore.buildWords(DATA, DECKS);
+/* Verb forms as words: null in a lesson, every existing cell on the verb page. */
+const FORM_WORDS = GreekCore.formWords(VERBS, WORDS);
+/* Thin wrappers binding the app state to the pure core; the rules live in core.js. */
+const poolFor = id => GreekCore.deckWords(WORDS, progress, id);
+const st = w => GreekCore.scoreOf(progress, GreekCore.itemKey(w));
+
+let state = {deck: GreekCore.pickStartDeck(DATA, DECKS), mode: "flash"};
+let progress = {};          // gr -> {s: streak, e: errors}
+let session = {right:0, wrong:0, total:0};
+let current = null, lastGr = null, revealed = false;
+let hinted = false;              // the path was opened before the answer
+let showAnswer = ()=>{};         // repaints an open path with its last step
+
+/* ---------- storage ---------- */
+const KEY = "greek-u18-progress";
+
+/* Merely TOUCHING localStorage can throw SecurityError (a sandboxed iframe
+   without allow-same-origin); without this try the whole script stops here. */
+let localBackend = null;
+try{ localBackend = localStorage; }catch(e){ localBackend = null; }
+const Store = GreekCore.makeStore({ local: localBackend });
+let storeFail = null;   // text of the last failed write, if any
+
+async function load(){
+  const loaded = await GreekCore.loadProgress(Store, KEY);
+  progress = loaded.progress;
+  voiceMode = await GreekCore.loadVoiceMode(Store, KEY);
+  storeFail = loaded.failure || await GreekCore.verifyStore(Store, KEY);
+  warnIfVolatile();
+}
+function save(){
+  sched.after("save", async()=>{
+    try{ await Store.set(KEY, JSON.stringify(progress)); storeFail = null; }
+    catch(e){ storeFail = "прогресс не записался: " + (e.message || e); }
+    // Both branches: the banner must also go away once writing works again.
+    warnIfVolatile();
+    paintDiag();
+  }, 400);
+}
+/* save() is delayed by 400 ms, and on a phone the app goes to the background
+   right after an answer: flush on the way out. */
+function flushNow(){
+  /* The page is leaving and the write is async: it cannot be awaited, so the
+     failure is kept for the next opening. */
+  sched.cancel("save");
+  const fail = e => {
+    storeFail = "прогресс не записался при уходе со страницы: " + (e.message || e);
+    try{ localStorage.setItem(KEY + "__lastError", storeFail); }catch(_){}
+  };
+  try{
+    const p = Store.set(KEY, JSON.stringify(progress));
+    if(p && p.catch) p.catch(fail);
+  }catch(e){ fail(e); }
+}
+document.addEventListener("visibilitychange", ()=>{ if(document.hidden) flushNow(); });
+window.addEventListener("pagehide", flushNow);
+
+function warnIfVolatile(){
+  /* The node is reused and the text recomputed: a cause that appears later
+     must reach the screen. */
+  const message = GreekCore.volatileMessage(Store.kind, storeFail);
+  const existing = document.getElementById("volatile");
+  if(!message){ if(existing) existing.remove(); return; }
+  const n = existing || document.createElement("div");
+  n.id = "volatile"; n.className = "errbanner";
+  n.replaceChildren(txt("b", null, message.title),
+                    document.createElement("br"),
+                    txt("span", null, message.body));
+  if(!existing) (document.querySelector(".wrap") || document.body).prepend(n);
+}
+function mark(w, ok){
+  const scored = GreekCore.markAnswer(progress, session, GreekCore.itemKey(w), ok, hinted);
+  progress = scored.progress; session = scored.session;
+  save(); paintProgress(); if(scored.counted) pulse(ok);
+  showAnswer();
+}
+function pulse(ok){
+  const pill = document.getElementById(ok ? "sOk" : "sNo");
+  if(!pill) return;
+  pill.classList.add("pulse");
+  // A slot per pill: a shared one cancels the other pill's timer and leaves
+  // its class on.
+  sched.after("pulse:" + pill.id, ()=>pill.classList.remove("pulse"), 320);
+}
+function flashCard(ok){
+  const c = document.querySelector(".card");
+  if(c) c.classList.add(ok ? "ok" : "no");
+}
+function dots(w){
+  const d = el("div","dots");
+  for(let i=0;i<GreekCore.STREAK_LEARNED;i++) d.appendChild(el("i", st(w).s > i ? "on" : null));
+  d.title = "три верных ответа подряд — слово выучено";
+  return d;
+}
+
+/* ---------- speech ---------- */
+const SS = (typeof window !== "undefined" && "speechSynthesis" in window) ? window.speechSynthesis : null;
+let voice = null;
+function pickVoice(){
+  if(!SS) return;
+  try{
+    voice = GreekCore.pickGreekVoice(SS.getVoices());
+  }catch(e){ voice = null; }
+}
+if(SS){
+  pickVoice();
+  SS.onvoiceschanged = ()=>{ pickVoice(); paintVoice(); };
+}
+let voiceMode = "auto";   // auto | net | sys; load() puts the saved choice here
+let netOk = null;         // null = not tried, true/false = the result
+const netAudio = new Audio();
+netAudio.preload = "auto";
+
+let unlocked = false;      // iOS/Android allow speech only after a touch
+let lastEvent = "ещё не пробовали";
+function unlock(){
+  if(unlocked) return;
+  unlocked = true;
+  if(SS){
+    try{
+      const w = new SpeechSynthesisUtterance(" ");
+      w.volume = 0; SS.speak(w);
+    }catch(e){}
+    pickVoice();
+  }
+  paintVoice();
+}
+document.addEventListener("pointerdown", unlock, {once:true});
+document.addEventListener("keydown", unlock, {once:true});
+
+function sysSpeak(text){
+  if(!SS){ lastEvent = "в этой оболочке нет синтеза речи"; paintDiag(); return false; }
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = "el-GR"; u.rate = .82;
+  if(voice) u.voice = voice;
+  u.onstart = ()=>{ lastEvent = "речь пошла (" + (voice ? voice.name : "голос по умолчанию") + ")"; paintDiag(); };
+  u.onend   = ()=>{ paintDiag(); };
+  u.onerror = e =>{ lastEvent = "ошибка речи: " + (e.error || "неизвестно"); paintDiag(); };
+  SS.cancel();
+  SS.speak(u);
+  return true;
+}
+const TTS_URL = "https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=el&q=";
+let netRequestId = 0;
+function netSpeak(text){
+  /* One <audio> for the whole app: a second request takes the handlers from
+     the first, and a stale request must not report the network voice blocked. */
+  const id = ++netRequestId;
+  return GreekCore.withTimeout((ok, fail)=>{
+    const mine = fn => (...args)=>{ if(id === netRequestId) fn(...args); };
+    netAudio.onerror  = mine(()=>fail(new Error("audio error")));
+    netAudio.oncanplay = mine(()=>ok());
+    netAudio.src = TTS_URL + encodeURIComponent(text);
+    const p = netAudio.play();
+    if(p && p.catch) p.catch(mine(fail));
+  }, GreekCore.NET_TIMEOUT_MS);
+}
+function speak(text, manual){
+  if(!unlocked && !manual) return;          // without a touch the system stays silent anyway
+  if(manual) unlock();
+  const clean = GreekCore.speakableText(text);
+  const channel = GreekCore.chooseChannel({voiceMode, netOk, hasGreekVoice: !!voice});
+  if(channel === "silent"){ lastEvent = "греческого голоса нет ни в системе, ни в сети"; paintDiag(); return; }
+  if(channel === "net"){
+    netSpeak(clean)
+      .then(()=>{ netOk = true; lastEvent = "звук из интернета проигрался"; paintVoice(); paintDiag(); })
+      .catch(()=>{ netOk = false; lastEvent = "интернет-голос заблокирован"; paintVoice();
+                   if(!sysSpeak(clean)) paintDiag(); });
+  } else {
+    sysSpeak(clean);
+  }
+}
+function paintVoice(){
+  const b = document.getElementById("voicebtn");
+  if(!b) return;
+  b.textContent = GreekCore.voiceLabel({voiceMode, voiceName: voice && voice.name, netOk});
+}
+
+/* ---------- helpers ---------- */
+const el = (tag, cls, html) => { const e=document.createElement(tag); if(cls)e.className=cls; if(html!=null)e.innerHTML=html; return e; };
+/* A vocabulary word is TEXT, not markup: through innerHTML a pair with "<" or
+   "&" would render as a tag. */
+const txt = (tag, cls, text) => { const e=document.createElement(tag); if(cls)e.className=cls; e.textContent=text; return e; };
+/* The verdict is painted from the core's PARTS, never through innerHTML. */
+function paintVerdict(node, baseClass, ok, w, kind, entry){
+  const v = GreekCore.verdictText(ok, w, kind, entry, hinted);
+  node.className = baseClass + " " + v.cls;
+  node.replaceChildren(...v.parts.map(part => txt(part.tag, null, part.text)));
+}
+
+/* ---------- chrome ---------- */
+function buildSeg(node, items, key){
+  node.innerHTML="";
+  for(const it of items){
+    const b = el("button", null, it.name);
+    b.setAttribute("aria-pressed", state[key]===it.id);
+    b.onclick = ()=>{ state[key]=it.id; lastGr=null; buildSeg(node,items,key); render(); paintProgress(); };
+    node.appendChild(b);
+  }
+}
+function paintProgress(){
+  // "My mistakes" is measured against the whole vocabulary on purpose: the
+  // error deck shrinks as words are learned, and its own bar would jump.
+  const pool = state.deck==="errors" ? poolFor("all") : poolFor(state.deck);
+  const v = GreekCore.progressView(pool, progress, session);
+  document.getElementById("barfill").style.width = v.pct + "%";
+  document.getElementById("barleft").textContent  = v.leftText;
+  document.getElementById("barright").textContent = v.rightText;
+  document.getElementById("sOk").textContent    = "верно " + v.pills.ok;
+  document.getElementById("sNo").textContent    = "ошибок " + v.pills.no;
+  document.getElementById("sKnown").textContent = "знаю " + v.pills.known;
+  document.getElementById("sLearn").textContent = "учу " + v.pills.learning;
+  document.getElementById("sNew").textContent   = "новых " + v.pills.fresh;
+}
+
+/* ---------- modes ---------- */
+const stage = ()=>document.getElementById("stage");
+
+/* One scheduler for every delayed action; a screen change cancels what
+   belongs to the screen. */
+const sched = GreekCore.makeScheduler();
+const later = (fn, ms) => sched.after("next", fn, ms);
+
+function render(){
+  sched.cancel("next");
+  disarmReset();
+  stage().innerHTML="";
+  if(!poolFor(state.deck).length){
+    stage().appendChild(el("div","empty", state.deck==="errors"
+      ? "Здесь копятся слова, в которых вы ошиблись. Пока пусто."
+      : "В этом наборе нет слов."));
+    return;
+  }
+  if(state.mode==="list") return renderList();
+  const picked = GreekCore.pickWord(poolFor(state.deck), progress, lastGr);
+  current = GreekCore.formOf(FORM_WORDS, picked, Math.random);
+  lastGr = picked.gr; revealed = false;
+  hinted = false; showAnswer = ()=>{};
+  ({flash:renderFlash, gr2ru:renderChoice, ru2gr:renderChoice, audio:renderChoice, type:renderType})[state.mode]();
+}
+/* A move that comes due under the forms page waits for "back" (ADR-0037). */
+let moveHeld = false;
+function next(){
+  if(document.getElementById("formsview")){ moveHeld = true; return; }
+  render();
+}
+
+function speakBtn(text){
+  const b = el("button","speak","🔊");
+  b.setAttribute("aria-label","Прослушать");
+  b.onclick = e=>{ e.stopPropagation(); speak(text, true); };
+  return b;
+}
+
+function renderFlash(){
+  const w = current;
+  const card = el("div","card");
+  card.appendChild(txt("div","prompt-gr", w.gr));
+  card.appendChild(speakBtn(w.gr));
+  const ans = el("div","answer","");
+  ans.style.visibility="hidden";
+  ans.textContent = GreekCore.meaningText(w);
+  card.appendChild(ans);
+  card.appendChild(dots(w));
+  const hint = el("div","hint","нажмите на карточку или пробел");
+  card.appendChild(hint);
+  const links = el("div");
+  let answered = false;
+  const paintLinks = ()=>{
+    const f = formsButton(w, {revealed, answered});
+    links.className = f ? "row" : "";
+    links.replaceChildren(...(f ? [f] : []));
+  };
+  card.onclick = ()=>{ ans.style.visibility="visible"; hint.textContent=""; revealed=true; paintLinks(); };
+  stage().appendChild(card);
+
+  const row = el("div","row");
+  const no = el("button","btn","Ещё не знаю");
+  const yes = el("button","btn primary","Знаю");
+  const fb = el("div","fb");
+  const finish = ok=>{
+    answered = true; paintLinks();
+    ans.style.visibility="visible";
+    no.disabled = yes.disabled = true;
+    mark(w, ok); flashCard(ok);
+    paintVerdict(fb, "fb", ok, w, "flash", st(w));
+    if(!ok) speak(w.gr);
+    later(next, ok ? 550 : 1500);
+  };
+  no.onclick = ()=>finish(false);
+  yes.onclick = ()=>finish(true);
+  row.append(no,yes);
+  stage().append(row, links, fb);
+  speak(w.gr);
+}
+
+function renderChoice(){
+  const w = current;
+  const askGreek = state.mode==="ru2gr";           // the answer is a Greek word
+  const key = askGreek ? "gr" : "ru";
+  const opts = GreekCore.shuffle([w, ...GreekCore.wrongOptions(WORDS, poolFor(state.deck), w, FORM_WORDS)]);
+
+  const card = el("div","card");
+  if(state.mode==="audio"){
+    card.appendChild(el("div","prompt-ru","Что вы слышите?"));
+    card.appendChild(speakBtn(w.gr));
+    if(GreekCore.chooseChannel({voiceMode, netOk, hasGreekVoice: !!voice}) === "silent")
+      card.appendChild(el("div","hint","греческий голос недоступен — переключите озвучку внизу страницы"));
+  } else if(askGreek){
+    card.appendChild(txt("div","prompt-ru", w.ru));
+    pathCard(card, w);
+  } else {
+    card.appendChild(txt("div","prompt-gr", w.gr));
+    card.appendChild(speakBtn(w.gr));
+  }
+  stage().appendChild(card);
+
+  const box = el("div","opts");
+  opts.forEach((o,i)=>{
+    const b = el("button", "opt"+(askGreek?" gr":""));
+    b.append(el("span","n",String(i+1)), txt("span",null,o[key]));
+    b._opt = o;
+    b.onclick = ()=>choose(b, box, o===w, w, key);
+    box.appendChild(b);
+  });
+  const fb = el("div","fb");
+  stage().append(box, fb);
+  if(state.mode==="audio") speak(w.gr);
+}
+
+function choose(btn, box, ok, w, key){
+  if(btn.disabled) return;
+  [...box.children].forEach(b=>{
+    b.disabled = true;
+    if(b._opt === w) b.classList.add("right");
+  });
+  if(!ok) btn.classList.add("wrong");
+  mark(w, ok); flashCard(ok);
+  const fb = document.querySelector(".fb");
+  paintVerdict(fb, "fb", ok, w, "choice");
+  // After an opened path the page waits: its last step has just appeared.
+  if(ok && !hinted){ later(next, 900); }
+  else {
+    if(!ok) speak(w.gr);
+    const row = el("div","row");
+    const b = el("button","btn primary","Дальше");
+    b.onclick = next; row.appendChild(b);
+    const forms = formsButton(w, {answered:true, ok});
+    if(forms) row.appendChild(forms);
+    stage().appendChild(row);
+    b.focus();
+  }
+}
+
+function renderType(){
+  const w = current;
+  const card = el("div","card");
+  card.appendChild(txt("div","prompt-ru", w.ru));
+  card.appendChild(el("div","hint","напишите по-гречески · ударения можно не ставить"));
+  pathCard(card, w);
+  stage().appendChild(card);
+
+  const inp = el("input"); inp.type="text"; inp.autocapitalize="off"; inp.autocomplete="off"; inp.spellcheck=false;
+  stage().appendChild(inp);
+  const row = el("div","row");
+  const hintBtn = el("button","btn ghost","Первая буква");
+  const check = el("button","btn primary","Проверить");
+  row.append(hintBtn, check); stage().appendChild(row);
+  const out = el("div","verdict"); stage().appendChild(out);
+
+  hintBtn.onclick = ()=>{ inp.value = GreekCore.hintFor(w); inp.focus(); };
+  let answered = false;
+  const done = ()=>{
+    if(answered) return next();      // a second Enter moves on instead of scoring again
+    answered = true;
+    const ok = GreekCore.matches(inp.value, w, FORM_WORDS || WORDS);
+    mark(w, ok); flashCard(ok);
+    paintVerdict(out, "verdict", ok, w, "typed");
+    speak(w.gr);
+    check.textContent = "Дальше"; check.disabled = false; inp.blur();
+    check.onclick = next; hintBtn.disabled = true;
+    const forms = ok ? null : formsButton(w, {answered:true, ok});
+    if(forms){ hintBtn.remove(); row.appendChild(forms); }
+    if(ok && !hinted) later(next, 1100);
+  };
+  check.onclick = done;
+  inp.addEventListener("keydown", e=>{ if(e.key==="Enter") done(); });
+  /* ADR-0035. The type of the pointer is known at the press only; a touch
+     sends a mousedown too, after its own pointerdown. */
+  let pointer = "";
+  const turnFocus = e => GreekCore.focusAfterTurn({mode: state.mode, verbs: VERBS, pointer, presses: e.detail, answered});
+  card.addEventListener("pointerdown", e=>{ pointer = e.pointerType; });
+  card.addEventListener("mousedown", e=>{ if(turnFocus(e) !== "card") e.preventDefault(); });
+  card.addEventListener("click", e=>{
+    const to = turnFocus(e); pointer = "";
+    if(to === "field") inp.focus({preventScroll:true});
+    else if(to === "release") card.blur();
+  });
+  inp.focus();
+}
+
+/* ---------- verbs ---------- */
+/* The forms page; the layout and the common part come from the core. */
+function verbCellNode(vc){
+  const cell = el("span", "vc");
+  if(!vc){ cell.appendChild(txt("span","vm","—")); return cell; }
+  vc.variants.forEach((v, i)=>{
+    const variant = el("span","vv");
+    variant.append(txt("span","vh",v.head), txt("span",null,v.tail));
+    if(i < vc.variants.length - 1) variant.append(" /");
+    cell.append(variant, " ");
+  });
+  return cell;
+}
+/* Section only: the card of a Russian question turns over to the path of its
+   form (ADR-0033). It swaps its own children; render() would draw a new question. */
+function pathNodes(w, answered){
+  const p = GreekCore.formPath(VERBS, DECKS, FORM_WORDS, w, answered);
+  const box = el("div","path");
+  box.append(txt("div","pq",w.ru), txt("div","pt",p.gloss + " · " + p.title));
+  if(p.rule) box.appendChild(txt("div","pt",p.rule));
+  const row = (label, body, note)=>{
+    const line = el("div","ps");
+    line.append(txt("span","pl","→ " + label + " "), body);
+    if(note) line.appendChild(txt("span","pn"," · " + note));
+    box.appendChild(line);
+  };
+  const three = el("div","ps");
+  three.append(...p.triple.map(t=>txt("span","pw tf",t)));
+  box.appendChild(three);
+  p.steps.forEach(s=>row(s.label, txt("span","pw",s.text), s.note));
+  row(p.last.label, p.last.variants ? verbCellNode(p.last) : txt("span","pw","?"), p.last.note);
+  const link = formsButton(w, {turned:true});
+  if(link) box.appendChild(link);
+  return [box];
+}
+/* "This card turns": drawn, not a character — an arrow glyph is an emoji on some phones. */
+const FLIP_SIGN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 0 0-14.9-3"/><path d="M4 4v4h4"/><path d="M4 13a8 8 0 0 0 14.9 3"/><path d="M20 20v-4h-4"/></svg>';
+function pathCard(card, w){
+  if(!GreekCore.pathOffered(state.mode, VERBS)) return;
+  const front = [...card.childNodes];
+  const sign = el("span","flip",FLIP_SIGN);
+  sign.setAttribute("aria-hidden","true");
+  let turned = false, answered = false;
+  const paint = ()=>{
+    card.replaceChildren(sign, ...(turned ? pathNodes(w, answered) : front));
+    card.setAttribute("aria-pressed", turned);
+  };
+  card.classList.add("turn");
+  card.tabIndex = 0;
+  card.setAttribute("role","button");
+  card.setAttribute("aria-label","Как получить форму");
+  card.onclick = ()=>{ turned = !turned; if(!answered) hinted = true; paint(); };
+  showAnswer = ()=>{ answered = true; if(turned) paint(); };
+  paint();
+}
+/* The forms page lies over the trainer: the question under it is untouched,
+   and "back" just removes the page. While it is open everything under it is
+   inert (ADR-0040): the page is a child of body, so body itself cannot be. */
+const under = ()=>document.querySelector(".wrap");
+function closeForms(){
+  const page = document.getElementById("formsview");
+  if(page) page.remove();
+  under().inert = false;
+}
+function renderForms(target, opener){
+  closeForms();
+  const view = GreekCore.verbParadigm(VERBS || FORMS, target.lemma, target.gloss);
+  const page = el("div");
+  page.id = "formsview";
+  page.setAttribute("role","dialog");
+  page.setAttribute("aria-modal","true");
+  const back = txt("button","fback","← назад");
+  back.onclick = ()=>{
+    closeForms();
+    if(moveHeld){ moveHeld = false; next(); }
+    else if(opener) opener.focus({preventScroll:true});
+  };
+  const top = el("div","vtop");
+  top.append(txt("span","vlemma",view.lemma), txt("span","vru",view.ru));
+  const head = el("div","vhead");
+  head.appendChild(top);
+  if(view.classLabel) head.appendChild(txt("div","vclass",view.classLabel));
+  const cols = el("div","vrow vcols");
+  cols.append(el("span"), txt("span",null,"ενικός"), txt("span",null,"πληθυντικός"));
+  const blocks = view.blocks.map(block=>{
+    const box = el("div","vblock");
+    box.appendChild(txt("div","vtitle",block.title));
+    block.rows.forEach(r=>{
+      const line = el("div","vrow");
+      line.append(txt("span","vg",r.label), verbCellNode(r.cells[0]), verbCellNode(r.cells[1]));
+      box.appendChild(line);
+    });
+    return box;
+  });
+  const inner = el("div","fwrap");
+  inner.append(back, head, cols, ...blocks);
+  page.appendChild(inner);
+  document.body.appendChild(page);
+  under().inert = true;
+  page.scrollTop = 0;
+  back.focus({preventScroll:true});
+}
+/* The only place that draws "forms". Never .primary: Enter clicks the first
+   .btn.primary of the page. Null when the link has no place. */
+function formsButton(w, flags){
+  const target = GreekCore.formsTarget(w, VERBS, FORMS);
+  if(!target || !GreekCore.formsLinkShown({mode: state.mode, ...flags})) return null;
+  const b = txt("button","btn ghost","формы");
+  b._forms = true;
+  if(flags.turned) b.className = "plink";
+  /* The press stops here: on the reverse the card under the link is a button too. */
+  b.onclick = e=>{
+    e.stopPropagation();
+    const held = document.activeElement;
+    const to = GreekCore.focusAfterForms({turned: !!flags.turned, held: !!held && held !== document.body});
+    renderForms(target, to === "opener" ? b : to === "held" ? held : null);
+  };
+  return b;
+}
+function listRow(speakText, title, sub, dotName, link){
+  const li = el("li");
+  li.appendChild(el("span", dotName ? "dot " + dotName : "dot"));
+  const box = el("div","w");
+  box.append(txt("div","g",title), txt("div","r",sub));
+  li.appendChild(box);
+  if(link) li.appendChild(link);
+  const b = el("button",null,"🔊"); b.onclick=()=>speak(speakText, true);
+  li.appendChild(b);
+  return li;
+}
+function renderList(){
+  const ul = el("ul","list");
+  if(VERBS){
+    for(const r of GreekCore.verbRows(poolFor(state.deck), VERBS, progress)){
+      ul.appendChild(listRow(r.lemma, r.lemma, r.gloss, r.dot, formsButton({lemma: r.lemma, ru: r.gloss}, {})));
+    }
+  } else {
+    for(const w of poolFor(state.deck)){
+      ul.appendChild(listRow(w.gr, w.gr, w.ru, GreekCore.dotClass(st(w)), formsButton(w, {})));
+    }
+  }
+  stage().appendChild(ul);
+}
+
+/* ---------- keyboard ---------- */
+document.addEventListener("keydown", e=>{
+  const action = GreekCore.keyAction({
+    key: e.key, mode: state.mode, revealed,
+    inInput: e.target.tagName === "INPUT",
+    overlay: !!document.getElementById("formsview"),
+    onCard: e.target.classList.contains("turn"),
+    onLink: !!e.target._forms
+  });
+  if(action.type === "none") return;
+  if(e.key === " ") e.preventDefault();
+  if(action.type === "turn") e.target.click();
+  else if(action.type === "reveal"){ const c = document.querySelector(".card"); if(c) c.click(); }
+  else if(action.type === "option"){
+    const b = document.querySelectorAll(".opt")[action.index];
+    if(b && !b.disabled) b.click();
+  }
+  else if(action.type === "primary"){ const b = document.querySelector(".btn.primary"); if(b) b.click(); }
+});
+
+/* ---------- init ---------- */
+let diagOpen = false;
+function paintDiag(){
+  const box = document.getElementById("diagbox");
+  if(!box) return;
+  if(!diagOpen){ box.innerHTML=""; return; }
+  const vs = SS ? (SS.getVoices()||[]) : [];
+  const greek = vs.filter(v=>/^el/i.test(v.lang));
+  const d = el("div","diag");
+  d.innerHTML =
+    "<b>Проверка звука</b>" +
+    "<ul>" +
+    "<li>синтез речи в этой оболочке: " + (SS ? "есть" : "нет — системный голос недоступен") + "</li>" +
+    "<li>голосов видно всего: " + vs.length + "</li>" +
+    "<li>греческих среди них: " + (greek.length ? greek.map(v=>v.name+" ("+v.lang+")").join(", ") : "ни одного") + "</li>" +
+    "<li>звук из интернета: " + (netOk===true ? "работает" : netOk===false ? "заблокирован" : "не проверялся") + "</li>" +
+    "<li>режим озвучки: " + voiceMode + "</li>" +
+    "<li>последняя попытка: " + lastEvent + "</li>" +
+    "<li>устройство: " + navigator.userAgent.replace(/</g,"") + "</li>" +
+    "<li>перехваченные ошибки: " + (ERRORS.length ? ERRORS.join(" | ") : "нет") + "</li>" +
+    "<li>прогресс сохраняется: " + Store.label + " (" + Store.kind + ")"
+      + (storeFail ? " — " + storeFail : "") + "</li>" +
+    "</ul>" +
+    (SS ? "" : "<div style='margin-top:8px'>Скачайте файл и откройте его в Safari или Chrome — там системный греческий голос заработает.</div>");
+  const row = el("div","row");
+  const t1 = el("button","btn","Сказать «καλημέρα»");
+  t1.onclick = ()=>{ lastEvent="ещё не пробовали"; speak("καλημέρα", true); sched.after("diag", paintDiag, 300); };
+  const t2 = el("button","btn ghost","Обновить");
+  t2.onclick = ()=>{ pickVoice(); paintDiag(); };
+  row.append(t1,t2);
+  box.innerHTML=""; box.append(d,row);
+}
+document.getElementById("diagbtn").onclick = ()=>{
+  diagOpen = !diagOpen;
+  document.getElementById("diagbtn").textContent = diagOpen ? "Скрыть проверку" : "Проверить звук";
+  paintDiag();
+};
+/* The verb page wipes progress on the second tap: the first arms the button,
+   any re-render disarms it. Lessons wipe at once. */
+let resetArmed = false;
+function disarmReset(){
+  resetArmed = false;
+  document.getElementById("reset").textContent = GreekCore.resetTap(false, null).label;
+}
+document.getElementById("reset").onclick = ()=>{
+  const tap = GreekCore.resetTap(resetArmed, VERBS);
+  resetArmed = tap.armed;
+  document.getElementById("reset").textContent = tap.label;
+  if(!tap.wipe) return;
+  progress = {}; session={right:0,wrong:0,total:0}; save(); paintProgress(); render();
+};
+document.getElementById("voicebtn").onclick = ()=>{
+  voiceMode = {auto:"net", net:"sys", sys:"auto"}[voiceMode];
+  GreekCore.saveVoiceMode(Store, KEY, voiceMode);
+  netOk = null; paintVoice();
+  const text = current && current.gr;
+  if(text) speak(text);
+};
+function wireLinks(){
+  const section = document.getElementById("sectionlink");
+  if(SIBLING_HREF){
+    section.href = SIBLING_HREF;
+    section.title = "нужен файл " + SIBLING_HREF.split("#")[0] + " рядом с этим";
+    section.hidden = false;
+  }
+  const back = GreekCore.backTarget(location.hash);
+  if(back){
+    const link = document.getElementById("backlink");
+    link.href = back;
+    link.hidden = false;
+  }
+}
+(async function(){
+  wireLinks();
+  await load();
+  document.getElementById("sub").textContent = GreekCore.setSummary(WORDS, VERBS);
+  buildSeg(document.getElementById("decks"), DECKS, "deck");
+  buildSeg(document.getElementById("modes"), MODES, "mode");
+  paintVoice();
+  paintProgress();
+  render();
+})();
+</script>
+</html>
